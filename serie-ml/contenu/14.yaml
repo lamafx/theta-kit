@@ -1,0 +1,125 @@
+episode: 14
+pages:
+
+- type: couverture
+  titre: "La régression\npolynomiale."
+  visuel:
+    famille: nuage
+    params:
+      # Session de design n° 4 (A69) : points autour d'une relation de degré 3 et le polynôme de degré 3 qui les épouse.
+      polynome: {coefficients: [1, 0.5, -0.8, 0.12], abscisses: [0.2, 5.8], origine: [251, 400], echelle: [96, 115], n: 26, bruit: 0.35, graine: 14, degre: 3}
+
+- type: ouverture
+  rappel: "Nº 11 : une droite ne suit pas une relation courbe ; Nº 12 : un poids par caractéristique ; Nº 13 : la même échelle pour toutes."
+  titre: "Courber\nla droite."
+  texte: "La **régression polynomiale** ajoute à l'entrée $x$ ses puissances, $x$² ($x$ fois $x$) et $x$³, comme caractéristiques de plus, chacune avec son poids. Les poids se règlent comme avant."
+  sources: [mlcc-non-lineaire, mlcc-puissance, mlcc-carre, mlcc-comme-les-autres, mlcc-meme-entrainement, skl-complexite, skl-termes, skl-transformees, skl-fonctions-non-lineaires, skl-encore-lineaire, skl-lineaire-en-w, d2l-regression-lineaire]
+  visuel:
+    famille: flux
+    params:
+      forme: page
+      lignes:
+      - {etiquette: "Avec x seul", ton: contexte, etapes: [L'entrée x, Un poids, Une droite]}
+      - {etiquette: "Avec x²", ton: contexte, etapes: [x et x², Deux poids, Une courbe]}
+      - {etiquette: "Avec x² et x³", etapes: ["x, x² et x³", Trois poids, "!Une courbe plus souple"]}
+      description: "Trois schémas. En gris, avec x seul : l'entrée x, un poids, une droite ; avec x au carré : x et x au carré, deux poids, une courbe. En noir, avec x au carré et x au cube : trois caractéristiques, trois poids, une courbe plus souple, en bleu."
+
+- type: comparaison
+  role: Comparaison
+  titre: "Degré 1, 3 et 15\nsur les mêmes points."
+  texte: "Additionner les puissances de $x$, chacune multipliée par son poids, donne un **polynôme**. Sa plus haute puissance est son **degré** : 1 pour une droite, 3 si l'on s'arrête à $x$³. Voici 18 points d'illustration."
+  sources: [d2l-degre, d2l-regression-lineaire, d2l-erreur-baisse, mlcc-exposant, ex-degres, ex-liste-degres, ex-degre-1, ex-degre-4, ex-bruit, skl-oscillations]
+  visuel:
+    famille: nuage
+    params:
+      forme: ajustement
+      n: 18
+      polynome: [1, 0.5, -0.8, 0.12]
+      bruit: 0.55
+      abscisses: [0.2, 5.8]
+      graine: 3
+      origine: [10, 124]
+      echelle: [44, 26]
+      domaine: [0, 6.2]
+      plage: [-4.2, 4.2]
+      cadre: [280, 240]
+      erreur: true
+  cas:
+  - etiquette: Degré 1
+    titre: Une droite
+    texte: "Elle passe à côté de la forme des points."
+    params:
+      degre: 1
+      textes: {courbe: degré 1, erreur: "MSE :"}
+      description: "Dix-huit points qui descendent puis remontent, et la droite des moindres carrés, qui passe à côté de leur forme."
+  - etiquette: Degré 3
+    titre: Elle suit la forme
+    texte: "Les points viennent d'une relation de degré 3 : la courbe la retrouve."
+    retenu: true
+    params:
+      degre: 3
+      textes: {courbe: degré 3, erreur: "MSE :"}
+      description: "Les mêmes points et le polynôme de degré 3, qui suit leur forme sans toucher chacun."
+  - etiquette: Degré 15
+    titre: Elle ondule
+    texte: "Elle frôle presque chaque point, en ondulant."
+    alerte: true
+    params:
+      degre: 15
+      textes: {courbe: degré 15, erreur: "MSE :"}
+      description: "Les mêmes points et le polynôme de degré 15, en orange, qui ondule pour passer presque par chacun."
+  encadre:
+    titre: L'erreur baisse
+    texte: "Plus le degré monte, plus la MSE (la moyenne des erreurs au carré) sur ces points baisse. Le degré 15 a la plus petite : est-il le meilleur ?"
+
+- type: piege
+  role: Piège
+  titre: "Il frôle chaque point,\npuis rate les nouveaux."
+  texte: "Voici 18 nouveaux points, cerclés, tirés de la même relation (en tirets gris). Le degré 15 passe loin de plusieurs d'entre eux : il a appris la forme, mais aussi le hasard des premiers points."
+  sources: [d2l-parfait, d2l-coller, d2l-peu-exemples, ex-bruit, ex-nouveaux, skl-oscillations]
+  visuel:
+    famille: nuage
+    params:
+      forme: ajustement
+      n: 18
+      polynome: [1, 0.5, -0.8, 0.12]
+      bruit: 0.55
+      abscisses: [0.2, 5.8]
+      graine: 3
+      degre: 15
+      alerte: true
+      vraie: true
+      nouveaux: {n: 18, graine: 41}
+      origine: [60, 220]
+      echelle: [132, 44]
+      domaine: [0, 6.3]
+      plage: [-4.5, 4.5]
+      cadre: [920, 440]
+      erreur: true
+      textes: {x: $x$, y: résultat $y$, courbe: degré 15, erreur: "MSE sur les premiers points :"}
+      description: "Les dix-huit premiers points, pleins, et le polynôme de degré 15, en orange, qui passe presque par chacun en ondulant. Les nouveaux points, cerclés, tombent loin de la courbe par endroits ; la relation d'origine, en tirets gris, les suit."
+  encadre:
+    texte: "Un modèle se juge sur des points qu'il n'a jamais vus. Le chapitre 6 donnera un nom à ce piège et des moyens de l'éviter."
+
+- type: fin
+  points:
+  - "La **régression polynomiale** ajoute $x$² et $x$³ aux caractéristiques, chacune avec son poids. Les poids se règlent comme avant."
+  - "Le **degré** est la plus haute puissance de $x$. Plus le degré monte, plus la MSE sur ces points baisse."
+  - "Le degré 15 frôle chaque point, puis rate les nouveaux."
+  verification:
+    question: "Pourquoi le degré 15 n'est-il pas le meilleur, alors que sa MSE est la plus petite ?"
+    page: 4
+
+linkedin:
+  texte: |-
+    Ajouter le carré d'une donnée à une régression linéaire lui fait tracer une courbe.
+    Et pourtant, son calcul reste aussi simple qu'avant.
+
+    Une régression linéaire prédit un résultat en multipliant chaque donnée d'entrée par un nombre, son poids, puis en additionnant le tout. Avec une seule entrée x, elle trace une droite.
+
+    Ajoutons x² (x fois x), puis x³, comme si c'étaient de nouvelles données d'entrée. Le calcul ne change pas : chaque donnée est multipliée par son poids, puis tout s'additionne. La machine règle donc ces poids comme avant, et l'on parle encore de modèle linéaire. Seul le dessin change : la droite devient une courbe. C'est la régression polynomiale ; sa plus haute puissance s'appelle le degré.
+
+    Reste à choisir ce degré. Sur 18 points, un polynôme de degré 15 frôle chacun d'eux, et l'écart moyen entre sa courbe et ces points est presque nul. Mais il a appris aussi le hasard de ces points-là : face à de nouveaux points tirés de la même relation, il se trompe lourdement.
+
+    Coller aux exemples n'est pas comprendre la relation qui les a produits. Le chapitre 6 de la série portera sur ce piège.
+  hashtag: "#RegressionPolynomiale"

@@ -125,3 +125,49 @@ aucun fait nouveau (Ames, Iowa : extrait ames-ventes ; 74 et 4 : calculs.ames.dr
 - C2 · Post : « 2 925 ventes de maisons en entrée. » → « 2 925 ventes de maisons (2006 à 2010) en entrée. » ; « de ces ventes d'Ames, une ville des États-Unis, » → « de ces ventes d'Ames, ville des États-Unis, ».
 - C3 · Post : « …seulement un résumé, qui, comme tout résumé, laisse des détails de côté. » → « …seulement un résumé, qui laisse des détails de côté. »
 - Décisions D1 à D5 non appliquées : elles attendent l'utilisateur.
+
+## Décision D1 de la relecture (2026-11-14, accord de l'utilisateur)
+
+Critère écrit maison par maison, impossible à tenir quand deux maisons de même surface ont des prix différents ; le critère porte sur l'ensemble des ventes (Google MLCC, « Linear regression: Loss »).
+
+- Page 4, `lignes[2].sens`, avant : « « Meilleurs » dépend d'un critère : pour chaque maison vendue, l'écart entre le prix prédit par la droite et le vrai prix de vente doit être le plus petit possible. Il faut donc d'abord mesurer cet écart. »
+- Après : « « Meilleurs » dépend d'un critère : sur l'ensemble des maisons vendues, l'écart global entre prix prédits et vrais prix de vente doit être le plus petit possible. Il faut donc d'abord mesurer cet écart. »
+- Page 5, `points[2]`, avant : « Entraîner, c'est chercher les réglages : l'écart entre prix prédit et vrai prix de vente doit être le plus petit possible. »
+- Après : « Entraîner, c'est chercher les réglages : l'écart global entre prix prédits et vrais prix de vente doit être le plus petit possible. »
+
+## Compréhension (2026-11-14), passage 1 sur la note carrousel 8,6 / post 7,62
+
+Lecteur débutant : carrousel 8,6 (au-dessus du seuil), post 7,62. Travail centré sur le post ; carrousel retouché
+seulement pour des blocages simples. Aucun fait nouveau ; D1 (pages 4 et 5) gardée telle quelle.
+
+- Compréhension · Page 2, texte : « La régression linéaire prédit le prix $ŷ$ par une droite, selon la seule surface $x$ ; le chapeau marque une prédiction. Deux boutons, $a$ et $b$, la règlent. » → « La régression linéaire prédit le prix $ŷ$ par une droite, selon sa seule surface $x$. Le chapeau dit « prédit ». Deux boutons, $a$ et $b$, la règlent. » (proposition adaptée : elle retirait $x$ et le nom « régression linéaire » ; 32 mots au plus).
+- Compréhension · Page 3, texte : « …fait tourner la droite autour de son point sur l'axe vertical. » → « …fait tourner la droite autour du point où elle croise l'axe vertical. » (proposition resserrée pour tenir dans la page).
+- Compréhension · Page 4, texte : « Ces deux nombres sont ses paramètres, ce qu'il a appris des exemples. On les désigne souvent ensemble par la lettre grecque $θ$ (thêta). » → « Ces deux nombres s'appellent ses paramètres : ce qu'il apprend des exemples. On les regroupe souvent sous une seule lettre grecque, $θ$ (thêta). » (« comme dans le nom de cette série » non repris : page à 53 mots sur 55).
+- Compréhension · Page 4, ligne 03 : proposition non appliquée, la formulation D1 validée par l'utilisateur est gardée.
+- Compréhension · Post, accroche : « 2 925 ventes de maisons (2006 à 2010) en entrée. / Deux nombres en sortie : 74 et 4. » → « 2 925 ventes de maisons (2006 à 2010) étudiées. / Deux nombres seulement retenus : 74 et 4. »
+- Compréhension · Post, paragraphe 3 : « …les paramètres, ici 74 et 4. » → « …les paramètres, ici les deux nombres 74 et 4. »
+- Compréhension · Post, paragraphe sur le réseau de neurones, déplacé après l'explication de 74 et 4 : « Un réseau de neurones, modèle bien plus complexe qu'une droite, se lit de la même façon : une forme choisie d'avance, des paramètres appris, seulement bien plus nombreux. » → « Des modèles bien plus complexes se lisent pareil : une forme choisie d'avance, des paramètres appris, souvent bien plus nombreux. » (terme « réseau de neurones » retiré, non expliqué avant le Nº 37 ; « IA actuelle » de la proposition non repris, non sourcé ; « souvent » repris de la correction proposée en D2, qui reste à trancher).
+- Compréhension · Post, paragraphe sur 74 et 4 : « Le premier, 74 : chaque 100 m² de plus ajoute 74 millions de FCFA au prix prédit (cours BCEAO du 27 octobre 2026). Le second réserve une surprise : c'est le prix prédit… » → « Le premier, 74 : chaque 100 m² de plus ajoute 74 millions de francs CFA au prix prédit (converti des dollars au cours BCEAO du 27 octobre 2026). Le second, 4, surprend : c'est le prix prédit… » (sigle FCFA écrit en clair, conversion expliquée ; la description de la monnaie proposée n'est pas reprise, faute d'extrait).
+- Compréhension · Post, fin : la synthèse passe avant la question, qui ferme le post : « Que fait chacun de ces nombres à la droite ? La réponse est dans les pages. / Ce modèle ne garde aucune vente, seulement un résumé, qui laisse des détails de côté. » → « Ce modèle ne garde donc aucune vente, seulement un résumé, qui laisse des détails de côté. / Que fait chaque nombre à la droite ? La réponse est dans les pages. » (texte ramené à 220 mots au plus).
+
+## Compréhension (2026-11-14), passage 2
+
+Le lecteur débutant a noté le carrousel 8,42 ; sa note du post (7,88) portait sur `publier/04/texte.txt`, antérieur à
+la réécriture du passage 1, et ne compte pas. Un seul blocage simple appliqué au carrousel ; ligne 03 (D1) gardée.
+
+- Compréhension · Page 4, texte : « Qui tourne les boutons ? C'est le rôle de l'entraînement. La forme, une droite, est choisie d'avance ; le modèle ajuste ensuite $a$ et $b$ aux exemples. Ces deux nombres s'appellent ses paramètres : ce qu'il apprend des exemples. On les regroupe souvent sous une seule lettre grecque, $θ$ (thêta). » → « Qui tourne les boutons ? L'entraînement : le modèle règle $a$ et $b$ d'après les exemples. Ces deux nombres s'appellent ses paramètres. Pour les nommer d'un coup, on les note souvent $θ$, la lettre grecque thêta. La forme, ici une droite, est choisie d'avance. » (proposition reprise, « souvent » gardé : extrait ds100-theta).
+
+## Compréhension (2026-11-14), passage 3 (dernier)
+
+Lecteur débutant, lecture du texte à jour : carrousel 8,25, post 8. Propositions appliquées sans retirer de nuance ;
+lignes de la page 4 et point 03 de la page 5 (D1) gardés tels quels ; couverture (accroche de la fiche) inchangée.
+
+- Compréhension · Page 2, texte : « La régression linéaire prédit le prix $ŷ$ par une droite, selon sa seule surface $x$. Le chapeau dit « prédit ». Deux boutons, $a$ et $b$, la règlent. » → « Pour prédire le prix $ŷ$ d'une maison selon sa seule surface $x$, on trace une droite : c'est la régression linéaire. Deux boutons, $a$ et $b$, la règlent. » (proposition adaptée : « seule surface » et le nom « régression linéaire » gardés ; « plus la surface grandit, plus le prix monte » non repris, vrai seulement pour $a$ positif ; 32 mots).
+- Compréhension · Page 3, texte : « Changer $a$ sans toucher à $b$ fait tourner la droite autour du point où elle croise l'axe vertical. Changer $b$ la fait monter ou descendre sans tourner. » → « Changer $a$ incline la droite : elle pivote autour de son point de départ, à gauche du graphique. Changer $b$ la fait seulement monter ou descendre. »
+- Compréhension · Page 3, encadré : « FCFA » → « francs CFA » essayé, puis retiré : la ligne de plus poussait le pied de page hors de la page (sigle gardé, comme sur l'axe de la page 2).
+- Compréhension · Page 4, texte : « Ces deux nombres s'appellent ses paramètres. Pour les nommer d'un coup, on les note souvent $θ$, la lettre grecque thêta. La forme, ici une droite, est choisie d'avance. » → « Ces deux nombres s'appellent ses paramètres ; on les note souvent ensemble $θ$, la lettre grecque thêta. La forme, ici une droite, n'est pas apprise : elle est choisie d'avance. »
+- Compréhension · Post, paragraphe 2 : « C'est tout ce que garde une droite tracée au plus près de ces ventes d'Ames, ville des États-Unis, pour prédire le prix d'une maison selon sa surface. Ce modèle se lit en deux parties : » → « Ces deux nombres décrivent une droite, tracée au plus près de ces ventes d'Ames, ville des États-Unis, pour prédire le prix d'une maison d'après sa surface. Cette droite est un modèle, une règle de calcul. Elle a deux parties : » (« au plus près » gardé ; « règle de calcul » vient de l'accroche de la couverture).
+- Compréhension · Post, paragraphe 3 : « Ce qui est appris pendant l'entraînement, la phase où le modèle étudie les exemples : les paramètres, ici les deux nombres 74 et 4. » → « Ce qui est appris des exemples pendant l'entraînement : les paramètres, ici 74 et 4. » (longueur).
+- Compréhension · Post, paragraphe sur 74 et 4 : « chaque 100 m² de plus ajoute 74 millions de francs CFA au prix prédit (converti des dollars au cours BCEAO du 27 octobre 2026). Le second, 4, surprend : c'est le prix prédit pour une maison de 0 m², qui n'existe pas. C'est un point de départ du calcul, pas une vente. » → « 100 m² de plus ajoutent 74 millions de francs CFA au prix prédit (converti des dollars au cours de la banque centrale BCEAO du 27 octobre 2026). Le second, 4, est le prix prédit pour 0 m², une maison qui n'existe pas : un point de départ du calcul, pas une vente. » (BCEAO : Banque Centrale des États de l'Afrique de l'Ouest, site de l'extrait bceao-dollar ; « banque centrale d'Afrique de l'Ouest » de la proposition réduit à « banque centrale » pour la longueur).
+- Compréhension · Post, paragraphe sur les modèles complexes : « Des modèles bien plus complexes se lisent pareil : … » → « Les modèles bien plus complexes se lisent pareil : … » (« comme ceux qui reconnaissent des images » non repris, non sourcé ; D2 reste à trancher).
+- Compréhension · Post, synthèse : « Ce modèle ne garde donc aucune vente, seulement un résumé, qui laisse des détails de côté. » → « En somme, le modèle ne garde aucune vente, seulement deux nombres qui résument la tendance et laissent des détails de côté. »

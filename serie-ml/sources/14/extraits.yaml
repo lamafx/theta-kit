@@ -1,0 +1,168 @@
+# Extraits mot pour mot des références de la fiche 14, lus le 2026-11-14 : MLCC « Numerical data: Polynomial
+# transforms » (page HTML ; formules en LaTeX comme dans la source), scikit-learn « Preprocessing data », section
+# 8.3.7 (page HTML), et, ajoutés à la fiche 14 : scikit-learn « Linear Models », section 1.1.16 (page HTML),
+# D2L 3.6 « Generalization » (page HTML ; formules en LaTeX comme dans la source) et l'exemple scikit-learn
+# « Underfitting vs. Overfitting » (page HTML, texte et code).
+episode: 14
+extraits:
+# --- MLCC · Numerical data: Polynomial transforms ----------------------------------------------------
+- id: mlcc-non-lineaire
+  reference: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_sur: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_le: 2026-11-14
+  extrait: Synthetic features, like polynomial transforms, enable linear models to represent non-linear relationships by introducing new features based on existing ones.
+  appuie: "Ouverture, post : de nouvelles caractéristiques tirées de l'entrée permettent à un modèle linéaire de suivre une relation courbe."
+- id: mlcc-puissance
+  reference: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_sur: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_le: 2026-11-14
+  extrait: Polynomial transforms involve raising an existing feature to a power, often informed by domain knowledge, such as physical laws involving squared terms.
+  appuie: "Ouverture : on élève une caractéristique à une puissance (carré, cube)."
+- id: mlcc-carre
+  reference: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_sur: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_le: 2026-11-14
+  extrait: "It's possible to keep both the linear equation and allow nonlinearity by defining a new term, \\(x_2\\), that is simply \\(x_1\\) squared:"
+  appuie: "Ouverture : x² devient une nouvelle caractéristique, et l'équation reste la même."
+- id: mlcc-comme-les-autres
+  reference: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_sur: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_le: 2026-11-14
+  extrait: This synthetic feature, called a polynomial transform, is treated like any other feature.
+  appuie: "Ouverture : la nouvelle caractéristique est traitée comme les autres, avec son poids."
+- id: mlcc-meme-entrainement
+  reference: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_sur: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_le: 2026-11-14
+  extrait: This can still be treated like a linear regression problem, and the weights determined through gradient descent, as usual, despite containing a hidden squared term, the polynomial transform. Without changing how the linear model trains, the addition of a polynomial transform allows the model to separate the data points using a curve of the form $y = b + w_1x + w_2x^2$.
+  appuie: "Ouverture, post : les poids s'obtiennent comme d'habitude, par la descente de gradient ; le modèle trace une courbe."
+- id: mlcc-exposant
+  reference: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_sur: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_le: 2026-11-14
+  extrait: Usually the numerical feature of interest is multiplied by itself, that is, raised to some power. Sometimes an ML practitioner can make an informed guess about the appropriate exponent.
+  appuie: "Comparaison : le choix de la puissance (du degré) reste à faire."
+- id: mlcc-normaliser
+  reference: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_sur: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+  lu_le: 2026-11-14
+  extrait: If you transform a feature in a way that changes its scale, you should consider experimenting with normalizing it as well.
+  appuie: "Ouverture : x² et x³ changent d'échelle ; les normaliser (Nº 13) peut aider."
+# --- SKL · Polynomial features (Preprocessing data, 8.3.7) ------------------------------------------
+- id: skl-complexite
+  reference: https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features
+  lu_sur: https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features
+  lu_le: 2026-11-14
+  extrait: Often it’s useful to add complexity to a model by considering nonlinear features of the input data.
+  appuie: "Ouverture : ajouter des caractéristiques non linéaires de l'entrée rend le modèle plus souple."
+- id: skl-termes
+  reference: https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features
+  lu_sur: https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features
+  lu_le: 2026-11-14
+  extrait: A simple and common method to use is polynomial features, which can get features’ high-order and interaction terms.
+  appuie: "Ouverture : les puissances d'une caractéristique sont une méthode simple et courante."
+- id: skl-transformees
+  reference: https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features
+  lu_sur: https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features
+  lu_le: 2026-11-14
+  extrait: The features of X have been transformed from \((X_1, X_2)\) to \((1, X_1, X_2, X_1^2, X_1X_2, X_2^2)\).
+  appuie: "Ouverture : les caractéristiques d'origine sont complétées par leurs carrés."
+- id: skl-oscillations
+  reference: https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features
+  lu_sur: https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features
+  lu_le: 2026-11-14
+  extrait: B-splines do not have oscillatory behaviour at the boundaries as have polynomials (the higher the degree, the worse). This is known as Runge’s phenomenon.
+  appuie: "Comparaison, piège : un polynôme de haut degré ondule, surtout vers les bords ; plus le degré est haut, pire c'est."
+# --- SKL · Polynomial regression (Linear Models, 1.1.16) --------------------------------------------
+- id: skl-fonctions-non-lineaires
+  reference: https://scikit-learn.org/stable/modules/linear_model.html#polynomial-regression-extending-linear-models-with-basis-functions
+  lu_sur: https://scikit-learn.org/stable/modules/linear_model.html#polynomial-regression-extending-linear-models-with-basis-functions
+  lu_le: 2026-11-14
+  extrait: One common pattern within machine learning is to use linear models trained on nonlinear functions of the data.
+  appuie: "Ouverture, post : un modèle linéaire entraîné sur des fonctions non linéaires des données."
+- id: skl-encore-lineaire
+  reference: https://scikit-learn.org/stable/modules/linear_model.html#polynomial-regression-extending-linear-models-with-basis-functions
+  lu_sur: https://scikit-learn.org/stable/modules/linear_model.html#polynomial-regression-extending-linear-models-with-basis-functions
+  lu_le: 2026-11-14
+  extrait: The (sometimes surprising) observation is that this is still a linear model
+  appuie: "Ouverture, post : le modèle reste linéaire."
+- id: skl-lineaire-en-w
+  reference: https://scikit-learn.org/stable/modules/linear_model.html#polynomial-regression-extending-linear-models-with-basis-functions
+  lu_sur: https://scikit-learn.org/stable/modules/linear_model.html#polynomial-regression-extending-linear-models-with-basis-functions
+  lu_le: 2026-11-14
+  extrait: We see that the resulting polynomial regression is in the same class of linear models we considered above (i.e. the model is linear in \(w\)) and can be solved by the same techniques.
+  appuie: "Ouverture, post : linéaire en ses poids, la régression polynomiale s'ajuste avec les mêmes méthodes."
+# --- D2L 3.6 · Generalization -----------------------------------------------------------------------
+- id: d2l-degre
+  reference: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_sur: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_le: 2026-11-14
+  extrait: given training data consisting of a single feature \(x\) and a corresponding real-valued label \(y\), we try to find the polynomial of degree \(d\)
+  appuie: "Comparaison : le polynôme de degré d, somme des puissances de x multipliées par leurs poids, jusqu'à la puissance d."
+- id: d2l-regression-lineaire
+  reference: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_sur: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_le: 2026-11-14
+  extrait: This is just a linear regression problem where our features are given by the powers of \(x\), the model’s weights are given by \(w_i\), and the bias is given by \(w_0\) since \(x^0 = 1\) for all \(x\).
+  appuie: "Ouverture, comparaison : les puissances de x sont les caractéristiques, avec un poids chacune et un biais."
+- id: d2l-erreur-baisse
+  reference: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_sur: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_le: 2026-11-14
+  extrait: Fixing the training dataset, higher-order polynomial functions should always achieve lower (at worst, equal) training error relative to lower-degree polynomials.
+  appuie: "Comparaison : sur les mêmes points, un degré plus haut donne une erreur plus basse (au pire égale)."
+- id: d2l-parfait
+  reference: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_sur: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_le: 2026-11-14
+  extrait: In fact, whenever each data example has a distinct value of \(x\), a polynomial function with degree equal to the number of data examples can fit the training set perfectly.
+  appuie: "Piège : avec assez de poids, le polynôme peut passer par chaque exemple."
+- id: d2l-coller
+  reference: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_sur: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_le: 2026-11-14
+  extrait: The phenomenon of fitting closer to our training data than to the underlying distribution is called overfitting
+  appuie: "Piège : coller aux exemples plus qu'à la relation qui les a produits (le sujet du chapitre 6)."
+- id: d2l-peu-exemples
+  reference: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_sur: https://d2l.ai/chapter_linear-regression/generalization.html
+  lu_le: 2026-11-14
+  extrait: Fixing our model, the fewer samples we have in the training dataset, the more likely (and more severely) we are to encounter overfitting.
+  appuie: "Piège, post : avec peu d'exemples, le risque est plus grand."
+# --- SKL · Underfitting vs. Overfitting (exemple) ---------------------------------------------------
+- id: ex-degres
+  reference: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_sur: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_le: 2026-11-14
+  extrait: The models have polynomial features of different degrees.
+  appuie: "Comparaison : plusieurs degrés sur les mêmes points."
+- id: ex-liste-degres
+  reference: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_sur: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_le: 2026-11-14
+  extrait: degrees = [1, 4, 15]
+  appuie: "Comparaison : l'exemple de scikit-learn compare les degrés 1, 4 et 15 (ici 1, 3 et 15)."
+- id: ex-degre-1
+  reference: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_sur: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_le: 2026-11-14
+  extrait: We can see that a linear function (polynomial with degree 1) is not sufficient to fit the training samples. This is called underfitting.
+  appuie: "Comparaison : le degré 1, une droite, ne suffit pas à suivre les exemples."
+- id: ex-degre-4
+  reference: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_sur: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_le: 2026-11-14
+  extrait: A polynomial of degree 4 approximates the true function almost perfectly.
+  appuie: "Comparaison : un degré modéré suit de près la relation d'origine."
+- id: ex-bruit
+  reference: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_sur: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_le: 2026-11-14
+  extrait: However, for higher degrees the model will overfit the training data, i.e. it learns the noise of the training data.
+  appuie: "Comparaison, piège, post : un haut degré apprend aussi le hasard des exemples d'entraînement."
+- id: ex-nouveaux
+  reference: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_sur: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
+  lu_le: 2026-11-14
+  extrait: We calculate the mean squared error (MSE) on the validation set, the higher, the less likely the model generalizes correctly from the training data.
+  appuie: "Piège : on juge le modèle à son erreur sur des points qu'il n'a pas vus."

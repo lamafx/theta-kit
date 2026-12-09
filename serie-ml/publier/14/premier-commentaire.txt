@@ -1,0 +1,8 @@
+À retrouver sur le site : https://theta-ml.vercel.app/fr/episodes/14
+
+Références de l’épisode Nº 14 :
+- MLCC · Polynomial transforms : https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
+- SKL · Polynomial features : https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features
+- SKL · Polynomial regression : https://scikit-learn.org/stable/modules/linear_model.html#polynomial-regression-extending-linear-models-with-basis-functions
+- D2L 3.6 : https://d2l.ai/chapter_linear-regression/generalization.html
+- SKL · Underfitting vs. Overfitting : https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html

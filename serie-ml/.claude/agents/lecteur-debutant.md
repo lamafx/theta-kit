@@ -30,7 +30,8 @@ Il lit une fois, à vitesse normale. Ce qu'il doit relire ou deviner, il ne l'a 
 - `contenu/NN.yaml` : les pages (titres, textes, encadrés, descriptions des visuels) et le bloc `linkedin`.
 - `sortie/NN/planche.png` et, si besoin, `sortie/NN/page-XX.png` : les pages telles qu'on les voit. Regarde-les :
   une formule affichée, un tableau ou un graphique peut aider ou bloquer.
-- `publier/NN/texte.txt` s'il existe (le texte du post tel qu'il partira).
+- Le texte du post à noter est le bloc `linkedin.texte` de `contenu/NN.yaml`. N'utilise pas `publier/NN/texte.txt` :
+  il date de la dernière publication et peut précéder une réécriture (constaté le 2026-11-14 sur le Nº 04).
 - Les pages `fin` des épisodes précédents, pour savoir ce que le lecteur sait déjà.
 
 Ne lis pas les sources, la fiche ni la relecture : tu ne juges pas l'exactitude, seulement la compréhension.

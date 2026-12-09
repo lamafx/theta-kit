@@ -2,11 +2,11 @@ Le compteur de votre voiture affiche une dérivée.
 
 À 80 km/h, il ne dit ni où vous êtes ni où vous arriverez. Il dit à quel rythme votre position change, à cet instant.
 
-Pour un modèle, la dérivée du coût joue ce rôle. Elle n’indique pas où se trouve le meilleur réglage. Elle indique dans quel sens le coût évolue si le réglage bouge un peu, et à quel rythme, là où l’on se trouve.
+Un modèle de Machine Learning a des réglages, et un coût qui mesure ses erreurs : plus le coût est bas, moins le modèle se trompe. La dérivée du coût joue le rôle du compteur. Elle indique si le coût monte ou descend quand on bouge un peu un réglage, et à quelle vitesse, pour la valeur actuelle de ce réglage.
 
-Cette information locale dispense d’essayer tous les réglages un par un.
+Plutôt que d’essayer une à une toutes les valeurs d’un réglage, on lit donc la dérivée.
 
-Une dérivée ne dit pas où aller : elle dit de quel côté commencer.
+Elle ne donne pas le meilleur réglage d’un coup : tant qu’elle n’est pas nulle, elle indique dans quel sens bouger pour que le coût baisse.
 
 Nº 06 · θ Théta, le Machine Learning, une notion à la fois. Épisode suivant · Nº 07 : Le gradient.
 

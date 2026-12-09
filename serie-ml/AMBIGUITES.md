@@ -7,6 +7,20 @@ Session de design n° 1 (2026-10-25) : A12, A11, A24, A25, A22, A35 et A39 sont 
 
 ### Prochaine session de design
 
+#### A70 · Chevauchements signalés par les relecteurs (nuit du 2026-11-14)
+
+| Champ | Contenu |
+| --- | --- |
+| Nº | A70 |
+| Jalon | 5 (production de la saison 1) |
+| Fichier | bibliotheque/ (formes concernées), gabarits/ ; sortie/NN/relecture.md des épisodes cités |
+| Question | Les relecteurs ont relevé des défauts de placement que le contenu seul ne corrige pas : 04 D3 (coude du robot sur le « g » de la couverture A) et D5 (étiquette « b change » sur la droite) ; 11 D6 (indice de ∇ qui touche J, pointillé qui barre « écart ») ; 12 D7 (« Vérifiez-vous » touche presque le point 03) ; 13 D3 (étiquette d'axe traversée par une ellipse) ; 14 D2 (nouveaux points décalés d'un demi-pas) et D6 (courbe de degré 15 sur l'étiquette « MSE »). |
+| Options | 1. Les corriger dans une session de design (placement automatique des étiquettes, marges de la couverture A). 2. Contourner épisode par épisode par les paramètres de contenu (position, ancre, décalage) quand la forme le permet. |
+| Choix provisoire | Aucun : les décisions D restent à trancher par l'utilisateur dans chaque relecture. |
+| Impact si c'est faux | Défauts visibles sur les carrousels publiés. |
+| Gravité | Mineure |
+| Statut | À traiter en session de design |
+
 #### A64 · Fins de post dans la charte
 
 | Champ | Contenu |

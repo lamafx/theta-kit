@@ -1,0 +1,16 @@
+Ajouter le carré d’une donnée à une régression linéaire lui fait tracer une courbe.
+Et pourtant, son calcul reste aussi simple qu’avant.
+
+Une régression linéaire prédit un résultat en multipliant chaque donnée d’entrée par un nombre, son poids, puis en additionnant le tout. Avec une seule entrée x, elle trace une droite.
+
+Ajoutons x² (x fois x), puis x³, comme si c’étaient de nouvelles données d’entrée. Le calcul ne change pas : chaque donnée est multipliée par son poids, puis tout s’additionne. La machine règle donc ces poids comme avant, et l’on parle encore de modèle linéaire. Seul le dessin change : la droite devient une courbe. C’est la régression polynomiale ; sa plus haute puissance s’appelle le degré.
+
+Reste à choisir ce degré. Sur 18 points, un polynôme de degré 15 frôle chacun d’eux, et l’écart moyen entre sa courbe et ces points est presque nul. Mais il a appris aussi le hasard de ces points-là : face à de nouveaux points tirés de la même relation, il se trompe lourdement.
+
+Coller aux exemples n’est pas comprendre la relation qui les a produits. Le chapitre 6 de la série portera sur ce piège.
+
+Nº 14 · θ Théta, le Machine Learning, une notion à la fois. Épisode suivant · Nº 15 : La frontière de décision.
+
+Le lien vers le site est en commentaire.
+
+#MachineLearning #IntelligenceArtificielle #DataScience #RegressionPolynomiale #ThetaML

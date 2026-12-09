@@ -15,9 +15,9 @@ pages:
       tangentes: {origine: [540, 660], echelle: [110, 40], domaine: [-3.6, 3.6], points: [-2, 0, 2.6], longueur: 440}
 
 - type: ouverture
-  rappel: "Nº 05 : le coût $J$ selon un réglage $a$ dessine un U ; ici, le plus simple, $J$ = $a$²."
+  rappel: "Nº 05 : le coût $J$ dessine un U selon le réglage $a$, et le meilleur réglage est au creux. Prenons le U le plus simple : $J$ = $a$², c'est-à-dire $a$ multiplié par $a$."
   titre: "La dérivée,\nune pente."
-  texte: "La tangente suit la courbe en un point. Sa pente est la dérivée : le rythme auquel $J$ change quand le réglage $a$ bouge un peu."
+  texte: "La tangente est la droite qui touche la courbe en un point. Sa pente, la dérivée, dit si $J$ monte ou descend ici, et à quelle vitesse."
   sources: [d2l-taux, d2l-pente, d2l-tangente, d2l-instantane, dlb-pente, dlb-petit-pas]
   visuel:
     famille: courbe
@@ -29,24 +29,24 @@ pages:
       axe: 410
       cadre: [920, 450]
       points:
-      - {theta: 2, triangle: true, decalage: [-150, -14]}
+      - {theta: 2, triangle: true, decalage: [124, -40]}
       textes: {pente: pente, courbe: coût $J(a) = a²$, axe: réglage $a$}
       description: "Une courbe en U, le coût J égal a au carré, et sa tangente en a = 2, en tirets. Un pas de 1 le long de l'axe fait monter la tangente de 4 : sa pente, la dérivée en ce point, vaut 4."
 
 - type: mecanisme
   role: Mécanisme
   titre: "Le signe dit\nle sens."
-  texte: "Pente positive : $J$ monte quand $a$ augmente. Négative : $J$ descend. Nulle : c'est plat, comme au fond du creux. La taille de la pente dit la vitesse : en $a$ = 3, $J$ monte plus vite qu'il ne descend en $a$ = −2."
+  texte: "Si la pente est positive, $J$ monte quand $a$ augmente. Si elle est négative, $J$ descend. Si elle est nulle, la courbe est plate, comme au creux. Plus la pente est forte, plus $J$ change vite."
   sources: [dlb-positif, dlb-negatif, dlb-minimum, dlb-critique, d2l-vitesse, dlb-types, dlb-sans-direction]
   visuel:
     famille: courbe
     params:
       forme: tangentes
-      origine: [460, 400]
+      origine: [460, 370]
       echelle: [110, 26]
       domaine: [-3.4, 3.4]
-      axe: 410
-      cadre: [920, 450]
+      axe: 380
+      cadre: [920, 420]
       points:
       - {theta: -2, decalage: [-178, -18]}
       - {theta: 0, decalage: [26, -22]}
@@ -55,18 +55,18 @@ pages:
       description: "La courbe en U du coût J égal a au carré et ses tangentes en trois points : en a = −2, elle descend (pente −4) ; au creux, en a = 0, elle est plate (pente 0) ; en a = 3, elle monte (pente 6), plus raide."
   encadres:
   - titre: Plat ne veut pas dire creux
-    texte: "Au sommet d'une bosse aussi, la pente est nulle : elle n'indique plus **de quel côté aller**."
+    texte: "Une courbe peut aussi être plate au sommet d'une bosse, là où $J$ est plus haut qu'autour. Une pente nulle ne dit donc pas si l'on est au creux ou au sommet, ni **de quel côté bouger** $a$."
 
 - type: exemple
   role: Exemple chiffré
-  titre: "La pente en $a$ = 3,\npar le calcul."
-  texte: "Pour $J$($a$) = $a$², la dérivée est $J′$($a$) = 2$a$ : en $a$ = 3, la pente vaut 6. Vérifions : on bouge $a$ d'un petit écart $h$ et on divise la hausse de $J$ par $h$."
+  titre: "La pente\nen $a$ = 3."
+  texte: "Pour $J$ = $a$², la pente vaut 2 × $a$ : 6 en $a$ = 3. Vérifions : avançons $a$ d'un écart $h$ et divisons la hausse de $J$ par $h$."
   sources: [d2l-puissance, d2l-limite, d2l-numerique, dlb-petit-pas]
   visuel:
     famille: grille
     params:
       forme: tableau
-      colonnes: [écart h, J(3 + h), hausse de J, hausse ÷ h]
+      colonnes: [écart h, J en a = 3 + h, hausse de J, hausse ÷ h]
       lignes:  # calculs.descente_gradient.erreur(3 + h), erreur(3 + h) − erreur(3), puis ÷ h (arrondi à 2 décimales)
       - [1, 16, 7, 7]
       - [0.5, 12.25, 3.25, 6.5]
@@ -74,15 +74,15 @@ pages:
       - [0.1, 9.61, 0.61, 6.1]
       numeros: false
       fenetre: {colonne: 3, texte: vers 6}
-      cadre: [920, 450]  # session de design n° 2 : un vide trop grand se comble par le cadre du visuel
+      cadre: [920, 480]  # session de design n° 2 : un vide trop grand se comble par le cadre du visuel
       description: "Tableau pour J égal a au carré, en a = 3. Écart h = 1 : J(4) = 16, hausse 7, rapport 7. h = 0,5 : J(3,5) = 12,25, hausse 3,25, rapport 6,5. h = 0,2 : J(3,2) = 10,24, hausse 1,24, rapport 6,2. h = 0,1 : J(3,1) = 9,61, hausse 0,61, rapport 6,1. La colonne des rapports, encadrée, s'approche de 6."
-  conclusion: "Quand $h$ rapetisse, le rapport s'approche de 6 : la pente en $a$ = 3."
+  conclusion: "Ce rapport est la pente entre deux points de la courbe. Plus $h$ est petit, plus il approche 6, la pente de la tangente."
 
 - type: fin
   points:
-  - "La dérivée est la pente de la tangente : le rythme auquel $J$ change."
+  - "La dérivée est la pente de la tangente, la droite qui touche la courbe en un point : elle dit à quelle vitesse $J$ change."
   - "Pente positive : $J$ monte. Négative : il descend. Nulle : c'est plat."
-  - "Pour $J$($a$) = $a$², $J′$($a$) = 2$a$ : en $a$ = 3, la pente vaut 6."
+  - "Pour $J$ = $a$², la pente vaut 2 × $a$ : en $a$ = 3, elle vaut 6."
   verification:
     question: "Que dit une pente nulle sur la courbe du coût ?"
     page: 3
@@ -93,10 +93,10 @@ linkedin:
 
     À 80 km/h, il ne dit ni où vous êtes ni où vous arriverez. Il dit à quel rythme votre position change, à cet instant.
 
-    Pour un modèle, la dérivée du coût joue ce rôle. Elle n'indique pas où se trouve le meilleur réglage. Elle indique dans quel sens le coût évolue si le réglage bouge un peu, et à quel rythme, là où l'on se trouve.
+    Un modèle de Machine Learning a des réglages, et un coût qui mesure ses erreurs : plus le coût est bas, moins le modèle se trompe. La dérivée du coût joue le rôle du compteur. Elle indique si le coût monte ou descend quand on bouge un peu un réglage, et à quelle vitesse, pour la valeur actuelle de ce réglage.
 
-    Cette information locale dispense d'essayer tous les réglages un par un.
+    Plutôt que d'essayer une à une toutes les valeurs d'un réglage, on lit donc la dérivée.
 
-    Une dérivée ne dit pas où aller : elle dit de quel côté commencer.
+    Elle ne donne pas le meilleur réglage d'un coup : tant qu'elle n'est pas nulle, elle indique dans quel sens bouger pour que le coût baisse.
   hashtag: "#Derivee"
   generique: "#Mathematiques"

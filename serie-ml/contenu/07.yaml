@@ -24,9 +24,9 @@ pages:
       longueur: 110
 
 - type: ouverture
-  rappel: "Nº 05 : une droite a deux réglages, $a$ et $b$ ; Nº 06 : la pente du coût $J$ selon un seul réglage."
+  rappel: "Nº 05 : une droite a deux réglages, $a$ et $b$ ; Nº 06 : la dérivée, pente du coût $J$ selon un seul réglage."
   titre: "Une pente\npar réglage."
-  texte: "Bougeons $a$ seul, $b$ fixé : la pente de $J$ est la dérivée partielle selon $a$. Idem pour $b$. Rangées dans un vecteur, ces pentes forment le gradient $∇J$."
+  texte: "Si un seul réglage bouge, la pente de $J$ est une dérivée partielle : une selon $a$, une selon $b$. En liste, elles forment un vecteur : le gradient $∇J$."
   sources: [d2l-plusieurs, dlb-plusieurs, d2l-partielle, dlb-partielle, mit-taux, d2l-vecteur, dlb-gradient, mit-vecteur, d2l-nabla, mit-symbole]
   visuel:
     famille: flux
@@ -41,7 +41,7 @@ pages:
 - type: mecanisme
   role: Mécanisme
   titre: "$∇J$ pointe vers\nla montée la plus raide."
-  texte: "Prenons un coût simple, choisi pour l'exemple : $J$ = $a$² + 3$b$². Sur la carte des réglages, les lignes de niveau relient les points de même coût. Hors du centre, $∇J$ est perpendiculaire à la ligne de niveau et pointe vers la montée la plus raide."
+  texte: "Prenons pour exemple $J$ = $a$² + 3$b$². Vu d'en haut, son creux devient une carte : chaque ligne de niveau relie les points de même coût ; le coût monte vers l'extérieur. Hors du centre, la flèche $∇J$ coupe la ligne à angle droit, vers la montée la plus raide."
   sources: [mit-plan, mit-perpendiculaire, mit-exemple, dlb-plus-vite, dlb-montee, dlb-critique, dlb-sans-direction]
   visuel:
     famille: niveaux
@@ -69,7 +69,7 @@ pages:
 - type: exemple
   role: Exemple chiffré
   titre: "$∇J$ par le calcul."
-  texte: "Pour $J$ = $a$² + 3$b$², on dérive en $a$, $b$ fixé : 2$a$. Puis en $b$, $a$ fixé : 3 fois 2$b$, soit 6$b$. Donc $∇J$ = (2$a$ ; 6$b$), ici aux points de la carte."
+  texte: "Pour $J$ = $a$² + 3$b$², si seul $a$ bouge, 3$b$² ne change pas : sa pente est nulle, celle de $a$² vaut 2$a$. Si seul $b$ bouge, celle de 3$b$² vaut 3 fois 2$b$ : 6$b$."
   sources: [d2l-partielle, d2l-puissance, d2l-multiple, d2l-somme, d2l-constante, dlb-element, dlb-critique]
   tableau:
     calcul: gradient_tableau
@@ -99,31 +99,32 @@ pages:
       - {point: [0, 0]}
       textes: {x: réglage $a$, y: réglage $b$, gradient: ∇J, minimum: "∇J = (0 ; 0)"}
       description: "La carte des lignes de niveau de J égal a au carré plus 3 b au carré, avec les valeurs du tableau : en (1 ; 1), nabla J = (2 ; 6) ; en (2 ; −1), (4 ; −6) ; en (−2 ; 0), (−4 ; 0). Au centre, nabla J = (0 ; 0)."
-  conclusion: "En (1 ; 1), $∇J$ = (2 ; 6) : la flèche de la carte. Au fond, en (0 ; 0), $∇J$ = (0 ; 0)."
+  conclusion: "$∇J$ = (2$a$ ; 6$b$) : en (1 ; 1), la flèche avance de 2 selon $a$ et de 6 selon $b$."
 
 - type: fin
   points:
-  - "Bougeons $a$ seul, $b$ fixé : la pente de $J$ est la dérivée partielle."
-  - "Rangées dans un vecteur, ces pentes forment le gradient $∇J$."
-  - "Sur la carte, $∇J$ est perpendiculaire à la ligne de niveau et pointe vers la montée la plus raide."
+  - "Si un seul réglage bouge, la pente de $J$ est une dérivée partielle."
+  - "En liste, les dérivées partielles forment un vecteur : le gradient $∇J$."
+  - "Sur la carte, $∇J$ coupe la ligne de niveau à angle droit et pointe vers la montée la plus raide."
   verification:
-    question: "Sur la carte, que fait $∇J$ face à une ligne de niveau ?"
+    question: "Sur la carte, quel angle fait $∇J$ avec une ligne de niveau, et vers où pointe-t-il ?"
     page: 3
 
 linkedin:
   texte: |-
-    Le gradient ne pointe pas vers le minimum.
-    Même son opposé n'y mène pas forcément tout droit.
+    Un modèle apprend en ajustant ses réglages pour faire moins d'erreurs.
+    Le gradient, une flèche, montre où l'erreur monte le plus vite.
+    Pour réduire l'erreur, on suit la flèche à l'envers, mais pas forcément tout droit vers le meilleur réglage.
 
-    Prenons J = a² + 3b², au point (1 ; 1).
+    Prenons deux réglages, a et b, et un coût J = a² + 3b² qui mesure l'erreur. Le meilleur réglage est a = 0 et b = 0. Partons de a = 1 et b = 1.
 
-    Le minimum est en (0 ; 0) : il faudrait réduire a et b autant l'un que l'autre, direction (−1 ; −1).
-    Le gradient vaut (2 ; 6) : son opposé indique (−2 ; −6), à environ 27 degrés de cette direction.
+    Pour y aller tout droit, il faudrait baisser a et b autant.
+    Le gradient vaut (2 ; 6) : la pente du coût est 2 quand seul a bouge, 6 quand seul b bouge. Suivie à l'envers, (−2 ; −6), la flèche baisse b trois fois plus que a. Elle s'écarte d'environ 27 degrés du chemin direct.
 
-    La flèche se trompe-t-elle ? Non : elle ne connaît pas le minimum. Elle répond à une question locale : quels réglages pèsent le plus sur le coût, ici ? En ce point, b pèse trois fois plus que a.
+    La flèche n'est pas fausse pour autant : elle ignore où est le meilleur réglage et montre seulement où l'erreur monte le plus vite, là où l'on est.
 
-    C'est tout l'intérêt du gradient. Dès que plusieurs paramètres doivent être ajustés en même temps, une seule pente ne suffit plus : il faut savoir comment chacun d'eux pèse sur le coût.
+    Avec plusieurs réglages, une seule pente ne suffit plus : le gradient en donne une par réglage, donc l'effet de chacun sur l'erreur.
 
-    Si la flèche ne vise pas le but, comment arrive-t-on quand même ? En la recalculant à chaque pas.
+    Comment atteindre alors le meilleur réglage ? En recalculant la flèche à chaque petit pas.
   hashtag: "#Gradient"
   generique: "#Mathematiques"

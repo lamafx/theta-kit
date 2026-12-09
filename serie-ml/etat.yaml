@@ -102,29 +102,29 @@ episodes:
     statut: genere
     etapes:
       lecture:
-        fait_le: '2026-11-02T01:24:25'
-        empreinte: 0b63c02f2b047a91bb6815c0dfd04e54c443b04543141bd8d05cd0d5e26ca223
+        fait_le: '2026-11-14T04:59:59'
+        empreinte: 353ca5ea7b1b0d12a6b8aad8c774641b27fedeb526925847d297745eccf3a660
       sources:
-        fait_le: '2026-11-02T01:24:29'
-        empreinte: 6c5dd56914bcf22094bca33be88735301b17d3d961bf072118ee364ea7b10905
+        fait_le: '2026-11-14T05:00:00'
+        empreinte: ed04c858bd5a5e95e5b37b956bbdf7eda27462a95c8f56ad03ceada87a18119d
       contenu:
-        fait_le: '2026-11-14T04:29:42'
-        empreinte: 7fad16da1a0a26c70a6708e55a755e0529a218c547c4fdd90b08965618216f81
+        fait_le: '2026-11-14T05:20:30'
+        empreinte: 16ea21907f6ed59e437ba5706b24564a03419834b492a1edd96aef561b21df2f
       linkedin:
-        fait_le: '2026-11-14T04:29:43'
-        empreinte: 46eb4194c218367f0e22b22a263f4fcab052f2d6969dabb083a6081c572178d3
+        fait_le: '2026-11-14T05:20:05'
+        empreinte: 03a8489a6635785a153ee4f90af3dd60d72cd583b52d3641524e0035183bdf4d
       images:
-        fait_le: '2026-11-05T16:00:29'
-        empreinte: 20a77180e8f83b62f5e2c46bb608c7c127c297b1de824f98a66316388efe80c9
+        fait_le: '2026-11-14T05:00:01'
+        empreinte: 3f84e9e1e41823bedcf6d99059da2538b4ed35b6c1f4988e10eca9527612347d
       rendu:
-        fait_le: '2026-11-14T04:29:45'
-        empreinte: 841790e2eb7ca3192fb722c9caeff4d11ef3a7df6e0f6be3adb4dd43eed296b4
+        fait_le: '2026-11-14T05:20:48'
+        empreinte: 94edd69a1892b9c1de4ed62e4373a06b1047254bb86f1327d3225c88b5be6977
       verification:
-        fait_le: '2026-11-14T04:29:46'
-        empreinte: 67817b3efae228ff6b9e7eaa0c8e24a5236a8b935dc59bde400c1e06b58fc5fe
+        fait_le: '2026-11-14T05:20:49'
+        empreinte: bee920a9d40fd187b533324e7ff4cf3831440f31df478a7d02112752aa91fc09
       relecture:
-        fait_le: '2026-11-14T04:29:47'
-        empreinte: cfb7f3ad832292391c43635ba4f954eb3290d20de2441c529ff0001b12f8aa3c
+        fait_le: '2026-11-14T05:20:50'
+        empreinte: ae7dc114d3b16e4e9cca154da60d95ed42e3ce7abfb22293305e96a7a0f6db6c
       publication:
         fait_le: '2026-11-14T04:32:41'
         empreinte: cc48ae9e49106465f24fe60ff7e8b7e4a79fab088e76e45c3386493b30cc9160
@@ -173,26 +173,29 @@ episodes:
         fait_le: '2026-11-01T12:06:09'
         empreinte: 9678dee4c9f3ab2f221543a32bb47a6dc9397c24d4d5566f0724e4d7d0c0470d
       contenu:
-        fait_le: '2026-11-14T04:47:00'
-        empreinte: 1529f0300f26ed41d955982e6488b8539bd9b2b0fdd0c170f79838c957da8d8f
+        fait_le: '2026-11-14T05:05:33'
+        empreinte: 2d0392e7fd0b443c7d23e356e1797051a0db88cfda17903b8aba17dd3b3f7792
       linkedin:
-        fait_le: '2026-11-06T00:06:56'
-        empreinte: 58135222380c9e9f3ca7a56e48d6bd982a92f27f1c5ce16e2b841ede07d6ecef
+        fait_le: '2026-11-14T05:05:04'
+        empreinte: 1afe49af6e9d97a0bcdeb8471be2097999d729ac9ef05d0cb3929e1b4e83604c
       images:
         fait_le: '2026-11-06T00:06:58'
         empreinte: 58135222380c9e9f3ca7a56e48d6bd982a92f27f1c5ce16e2b841ede07d6ecef
       rendu:
-        fait_le: '2026-11-12T11:09:32'
-        empreinte: c8a33856439e83f5288eb85e8eacdb4ba044f121e67eb1d03b587e72b86d3438
+        fait_le: '2026-11-14T05:05:34'
+        empreinte: 121a6861dc7627decb73156e541c854434578cd9e113e32fa7594926459dfcce
       verification:
-        fait_le: '2026-11-12T11:09:34'
-        empreinte: 145919e8723e108e480a4de85dab447d4f3c06b3a6931e661132b004f64af733
+        fait_le: '2026-11-14T05:05:35'
+        empreinte: eb29a9c74cf49d26682baf905b706f7733bbed7e6ee6d14aaea820c04bb3794b
       relecture:
-        fait_le: '2026-11-06T02:22:45'
-        empreinte: 5c725cb07ece88b7be9c309d480dfe57af3954b887b35a379c7ca1b657d7e19f
+        fait_le: '2026-11-14T05:02:44'
+        empreinte: 76331d480027f33f0a1a5d2e79a91eae7e60d07319acc7ecc09a12f0cea88b2a
       publication:
-        fait_le: '2026-11-10T03:42:30'
-        empreinte: 51f8066cdabd299afca6dae02681351d6febfd742f17be82b2ef53d7438363b6
+        fait_le: '2026-12-10T00:32:31'
+        empreinte: 51cfcd4864355b0915465c922b5aa53eab3d1b0a69ee749f83ef57ee257606f6
+      comprehension:
+        fait_le: '2026-11-14T05:06:23'
+        empreinte: 966c167c12e5ead54db4ed755b2495cce06f2d2cb9e2521ff15d091f718b6b02
     publie_le: null
   '07':
     statut: genere
@@ -204,23 +207,23 @@ episodes:
         fait_le: '2026-11-01T18:44:41'
         empreinte: dc2c1cacf9077188f8e9c618e1f1afa58eabc1c0f074ae149ef3d638f256b0f7
       contenu:
-        fait_le: '2026-11-05T16:03:10'
-        empreinte: 2035565c452ba738960b485480ba9563f51acc78cf6e076742055238664ccf70
+        fait_le: '2026-11-14T10:31:13'
+        empreinte: a3e82e0f5735c2908a0e521de05a780b111b1302394ca10c00f695377f7b0fbe
       linkedin:
-        fait_le: '2026-11-05T16:03:13'
-        empreinte: 755ed8fb9c1e315e262027ddbf3868443211682a93ee345063a5acda37a89b19
+        fait_le: '2026-11-14T10:31:18'
+        empreinte: 912c23109db176b117f2dd2dd28cc3af06a80ab6290128873b32dfd15b4a464c
       images:
-        fait_le: '2026-11-05T16:03:16'
-        empreinte: 755ed8fb9c1e315e262027ddbf3868443211682a93ee345063a5acda37a89b19
+        fait_le: '2026-11-14T10:31:20'
+        empreinte: 912c23109db176b117f2dd2dd28cc3af06a80ab6290128873b32dfd15b4a464c
       rendu:
-        fait_le: '2026-11-12T11:10:10'
-        empreinte: d35d778539504585a889f68783fd7a39003cba19942450088d3cdb5e782bdcdc
+        fait_le: '2026-11-14T10:31:56'
+        empreinte: 62a2750e946dd7df5a18f4e16b71acf44e428825d77c9bf0cb404946ffb2ce2a
       verification:
-        fait_le: '2026-11-12T11:10:12'
-        empreinte: a6cb4348911b007139b7e5e64d9f798bddf04fe7d37f5c8e65ae03d134137053
+        fait_le: '2026-11-14T10:31:58'
+        empreinte: 190ec412b90136ee2a9a06c0d71fce4455886a923d9ece86d8a3175b6c1ad3e6
       relecture:
-        fait_le: '2026-11-06T02:22:53'
-        empreinte: b7b01a51060a1e2ed2fc473109f1f2eb2894c27839a5f76e533c1b52bc300b0f
+        fait_le: '2026-11-14T10:31:59'
+        empreinte: 43f1ea1fdd271982a01ee837e087bb77d7f82919f514751efa5e48b3b8e63f14
       publication:
         fait_le: '2026-11-10T03:42:35'
         empreinte: dd2e0f137b45465f64f518d0932cce979c49810038c279b73c4e2e297fd662e0
@@ -349,8 +352,8 @@ episodes:
         fait_le: '2026-11-14T04:12:48'
         empreinte: ab97db9c509d43e96d62f78fec2e5fdd95c93f93b2f1fc1c51f7d03bc4327dfd
       publication:
-        fait_le: '2026-11-14T04:13:16'
-        empreinte: 28a7b612a34eff406d08171f83b4d37067122c4ef169d6d4dd8205c6e2889d00
+        fait_le: '2026-12-10T00:32:32'
+        empreinte: 5861e7008952fd5b8e0e589166cd9a4b017f8bb29d5ab8e145287c22109614a6
     publie_le: null
   '12':
     statut: genere
@@ -380,8 +383,8 @@ episodes:
         fait_le: '2026-11-14T04:14:39'
         empreinte: 3fd398118dabbe47c8292ae88eee05cd8f9152151c41d8cc4dc7ec9f6912eea3
       publication:
-        fait_le: '2026-11-14T04:18:05'
-        empreinte: c88c2660884e1efdc7337f340c8c236129a4bbce10f3666ca210ea760ad2ea86
+        fait_le: '2026-12-10T00:32:33'
+        empreinte: 52d65c8254ed9b2787087bfa08b2469739ae203be369a59e291787aff893fd0d
       comprehension:
         fait_le: '2026-11-14T04:17:31'
         empreinte: 9a7c880975ceb1ed4a32a5832d9642710ededa9e3897474ea5d562eecfbe339d
@@ -417,12 +420,42 @@ episodes:
         fait_le: '2026-11-14T04:45:49'
         empreinte: 925aa4401043d4ec47907aab47068a296c17e269931b4c8daae4d793b404634f
       publication:
-        fait_le: '2026-11-14T04:45:53'
-        empreinte: 186d4882b2fcfee8531e3c4344a9e810994e1d615771f4192777cc17bc07160b
+        fait_le: '2026-12-10T00:32:33'
+        empreinte: 6dfb8ea3424189c5faffada7db135879a0daa216700b99f9e53fd1561cbac2d5
     publie_le: null
   '14':
-    statut: a_faire
-    etapes: {}
+    statut: genere
+    etapes:
+      lecture:
+        fait_le: '2026-11-14T05:03:33'
+        empreinte: dcfc9b410c3e3037fa6fe71c01bf4d5cd5648ba52495aaf99e6effe41adb2b90
+      sources:
+        fait_le: '2026-11-14T04:51:27'
+        empreinte: 05fb37f00a089d9c1bb45733479f51ce3e045f3c6c8e641c29b709fc23b0199e
+      contenu:
+        fait_le: '2026-11-14T05:03:34'
+        empreinte: 16837c50784c6323cd1eb54cfb4d9028ea51418d963c57e9104d5064a48b04ae
+      linkedin:
+        fait_le: '2026-11-14T05:03:35'
+        empreinte: 8ab189127a455c43c83330576b430e1d9994365238f6cdcdd5b513e955a30804
+      images:
+        fait_le: '2026-11-14T05:03:36'
+        empreinte: 8ab189127a455c43c83330576b430e1d9994365238f6cdcdd5b513e955a30804
+      rendu:
+        fait_le: '2026-11-14T05:03:37'
+        empreinte: 17a676b986203f28de8ab39045ebb5e80af0fec4ed704cf3c46e4300071a90a5
+      verification:
+        fait_le: '2026-11-14T05:03:38'
+        empreinte: e00a32e1bd6478b36cc351acfcd210e9f1f801d99a1f2398b4ae9ee88324de72
+      relecture:
+        fait_le: '2026-11-14T05:03:39'
+        empreinte: 983c7eb66385feba5cafc4dcd6e27350f1044e79a4727ff87438108e0da30c2b
+      comprehension:
+        fait_le: '2026-11-14T05:04:28'
+        empreinte: 53eb247f25216a1c4696d7f5d5714a5443f23e88dbaf67d088011e4491f11d8a
+      publication:
+        fait_le: '2026-12-10T00:32:34'
+        empreinte: 4852963d95276e38cb1be89f6f758e6ea8284b9acb80c75720765182b9f7c4da
     publie_le: null
   '15':
     statut: a_faire

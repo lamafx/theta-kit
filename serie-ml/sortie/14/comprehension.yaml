@@ -1,0 +1,46 @@
+episode: 14
+lecteur: "Professionnel curieux de niveau bac, sans mathématiques après le lycée, qui ne retient des épisodes précédents que leurs pages « À retenir »."
+carrousel:
+  criteres:
+    premier_abord: {note: 8.5, raison: "Le titre « Courber la droite » et l'accroche de la couverture se comprennent tout de suite ; l'ouverture reste dense (puissances, x², x³, caractéristiques, poids) mais les trois rangées du schéma montrent la progression."}
+    vocabulaire: {note: 8.5, raison: "La MSE est enfin expliquée, polynôme et degré sont définis ; restent « puissances », « relation de degré 3 », « cerclés » et « le hasard des premiers points » qui demandent un petit effort."}
+    une_notion_par_page: {note: 8.5, raison: "La page 3 porte encore polynôme, degré, trois courbes et l'erreur qui baisse ; la page 2 est claire, la page 4 n'a qu'une idée."}
+    concret: {note: 9, raison: "Les trois courbes sur les mêmes points puis les nouveaux points cerclés montrent chaque idée ; seul « x fois x » reste un peu abstrait."}
+    enchainement: {note: 9, raison: "La question « est-il le meilleur ? » à la fin de la page 3 amène directement le piège de la page 4, et l'ouverture annonce la suite."}
+    retenu: {note: 8.5, raison: "Le lecteur sait redire que le degré 15 colle aux points puis rate les nouveaux, mais répondre à « Vérifiez-vous » demande de relire la page 4 pour le mot « hasard »."}
+  blocages:
+  - endroit: "page 2, texte"
+    passage: "ajoute à l'entrée $x$ ses puissances, $x$² ($x$ fois $x$) et $x$³, comme caractéristiques de plus, chacune avec son poids."
+    pourquoi: "Le mot « puissances » n'est pas expliqué, et la phrase enchaîne puissances, caractéristiques et poids : le lecteur doit se souvenir des épisodes 12 et 13."
+    proposition: "La **régression polynomiale** ajoute à l'entrée $x$ ses puissances : $x$² ($x$ fois $x$) et $x$³ ($x$ fois $x$ fois $x$). Chacune compte comme une donnée de plus, avec son poids."
+  - endroit: "page 3, texte"
+    passage: "Additionner les puissances de $x$, chacune multipliée par son poids, donne un **polynôme**. Sa plus haute puissance est son **degré** : 1 pour une droite, 3 si l'on s'arrête à $x$³. Voici 18 points d'illustration."
+    pourquoi: "Deux mots nouveaux (polynôme, degré), trois courbes et un nombre de points arrivent ensemble ; l'idée de degré gagnerait à être séparée de la lecture des graphiques."
+    proposition: "Cette somme de puissances de $x$, chacune multipliée par son poids, s'appelle un **polynôme**. Sa plus haute puissance est son **degré** : 1 pour une droite, 3 si l'on s'arrête à $x$³. Voyons trois degrés sur les mêmes 18 points."
+  - endroit: "page 3, cas degré 3"
+    passage: "Les points viennent d'une relation de degré 3 : la courbe la retrouve."
+    pourquoi: "« Relation de degré 3 » et « la retrouve » restent flous : de quelle relation s'agit-il, et pourquoi retrouve-t-on quelque chose ?"
+    proposition: "Ces points ont été tirés d'une courbe de degré 3, avec un peu de hasard : la courbe de même degré la retrouve."
+  - endroit: "page 4, texte"
+    passage: "il a appris la forme, mais aussi le hasard des premiers points."
+    pourquoi: "« Apprendre le hasard » est une image que le débutant doit deviner : il ne voit pas que de petits écarts aléatoires ont été imités."
+    proposition: "il a suivi la forme, mais aussi les petits écarts dus au hasard dans ces premiers points, qui ne se reproduisent pas."
+post:
+  criteres:
+    accroche: {note: 8.5, raison: "La promesse d'une courbe avec un calcul aussi simple intrigue ; « régression linéaire » dans la première phrase demande un effort à quelqu'un qui n'a rien vu, le deuxième paragraphe le rattrape."}
+    vocabulaire: {note: 8.5, raison: "Poids, régression linéaire et degré sont expliqués en mots simples ; « modèle linéaire » et « tirés de la même relation » restent un peu techniques."}
+    message: {note: 9, raison: "La dernière phrase donne une idée claire : coller aux exemples n'est pas comprendre ce qui les produit."}
+    fil: {note: 9, raison: "Droite, ajout de x² et x³, choix du degré, piège du degré 15, conclusion : chaque paragraphe amène le suivant ; le troisième est long."}
+  blocages:
+  - endroit: "post, ligne 1"
+    passage: "Ajouter le carré d'une donnée à une régression linéaire lui fait tracer une courbe."
+    pourquoi: "« Régression linéaire » n'est pas encore expliquée dans les trois premières lignes pour qui ne connaît pas le sujet."
+    proposition: "Ajouter à une prédiction simple le carré d'une donnée lui fait tracer une courbe, au lieu d'une droite."
+  - endroit: "post, paragraphe 3"
+    passage: "et l'on parle encore de modèle linéaire."
+    pourquoi: "Après avoir dit que le dessin devient une courbe, « linéaire » semble contradictoire sans explication."
+    proposition: "On l'appelle encore linéaire, car le calcul reste une somme de données multipliées par des nombres."
+  - endroit: "post, paragraphe 4"
+    passage: "face à de nouveaux points tirés de la même relation, il se trompe lourdement."
+    pourquoi: "« La même relation » suppose que le lecteur sache que les points viennent d'une règle cachée plus du hasard."
+    proposition: "face à de nouveaux points issus du même phénomène, il se trompe lourdement."

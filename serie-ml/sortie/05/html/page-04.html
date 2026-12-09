@@ -273,7 +273,7 @@ strong{font-weight:600}
 
 <span class="role">Formule</span>
 <h2 class="titre-page">Un seul nombre :<br>la moyenne des carrés.</h2>
-<p class="texte">On additionne les carrés des erreurs, puis on divise par le nombre d’exemples : c’est la fonction de coût <span class="m it">J</span>, ici l’erreur quadratique moyenne (MSE), la plus courante en régression, pas la seule. Plus <span class="m it">J</span> est petit, mieux la droite suit les données.</p>
+<p class="texte">On additionne les carrés des erreurs, puis on divise par leur nombre. C’est la fonction de coût <span class="m it">J</span> : plus il est petit, mieux la droite suit les données. Ici, c’est l’erreur quadratique moyenne (MSE), la plus courante pour prédire un nombre, pas la seule. « Quadratique » signifie « au carré ».</p>
 
 <div class="panneau">
 <div class="formule" role="img" aria-label="J = {1}/{n} Σ [(ŷ_i − y_i)²]"><i>J</i><span class="op">=</span><span class="frac"><span class="num">1</span><span class="den"><i>n</i></span></span><span class="grand">Σ</span><span class="accent">(</span><span class="accent">ŷ</span><sub><i class="accent">i</i></sub><span class="op accent">−</span><i class="accent">y</i><sub><i class="accent">i</i></sub><span class="accent">)</span><span class="accent">²</span></div>
@@ -282,15 +282,15 @@ strong{font-weight:600}
 <div class="lignes">
 <div class="ligne">
 <span class="symbole it">n</span>
-<span class="sens">le nombre d’exemples</span>
+<span class="sens">le nombre d’exemples (<span class="m it">n</span> = 3 pour les maisons de la page 3)</span>
 </div>
 <div class="ligne">
 <span class="symbole">Σ</span>
-<span class="sens">la somme sur les exemples, de <span class="m it">i</span> = 1 à <span class="m it">n</span></span>
+<span class="sens">« somme » : on additionne les exemples numéro 1, 2, 3… jusqu’à <span class="m it">n</span></span>
 </div>
 <div class="ligne">
 <span class="symbole"><span class="accent">(</span><span class="accent">ŷ</span><sub><i class="accent">i</i></sub><span class="accent">−</span><i class="accent">y</i><sub><i class="accent">i</i></sub><span class="accent">)</span><span class="accent">²</span></span>
-<span class="sens">le carré de l’erreur sur l’exemple <span class="m it">i</span></span>
+<span class="sens">le carré de l’erreur ; le petit <span class="m it">i</span> en bas donne le numéro de l’exemple. Écrite <span class="m it">y</span> − <span class="m">ŷ</span>, comme souvent en statistique, elle a le même carré</span>
 </div>
 </div>
 

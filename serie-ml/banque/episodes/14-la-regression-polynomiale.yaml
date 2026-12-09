@@ -42,4 +42,16 @@ references:
     url: https://developers.google.com/machine-learning/crash-course/numerical-data/polynomial-transforms
   - titre: SKL · Polynomial features
     url: https://scikit-learn.org/stable/modules/preprocessing.html#generating-polynomial-features
+  # Ajoutée le 2026-11-14 (production de l'épisode) : « this is still a linear model » (linéaire en ses poids) et
+  # la même méthode d'ajustement (page 2, post) ne sont écrits que là.
+  - titre: SKL · Polynomial regression
+    url: https://scikit-learn.org/stable/modules/linear_model.html#polynomial-regression-extending-linear-models-with-basis-functions
+  # Ajoutée le 2026-11-14 (production de l'épisode) : le polynôme de degré d, ses poids et son biais, l'erreur
+  # d'entraînement qui baisse avec le degré et la courbe qui colle aux exemples plus qu'à la relation (pages 3 et 4).
+  - titre: D2L 3.6
+    url: https://d2l.ai/chapter_linear-regression/generalization.html
+  # Ajoutée le 2026-11-14 (production de l'épisode) : degrés 1, 4 et 15 sur les mêmes points, le degré 1 qui ne
+  # suffit pas et le haut degré qui apprend le hasard des exemples (pages 3 et 4).
+  - titre: SKL · Underfitting vs. Overfitting
+    url: https://scikit-learn.org/stable/auto_examples/model_selection/plot_underfitting_overfitting.html
   sources_originales: []

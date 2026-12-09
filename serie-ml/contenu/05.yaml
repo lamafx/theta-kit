@@ -10,8 +10,8 @@ pages:
 
 - type: ouverture
   titre: "Mesurer l'erreur\nd'une droite."
-  texte: "Pour chaque exemple, la droite prédit $ŷ$ ; le résultat réel est $y$. L'erreur (résidu) est $ŷ$ − $y$, souvent $y$ − $ŷ$ en statistique ; sans signe, c'est la distance verticale."
-  sources: [mlcc-difference, mlcc-distance, nist-residu]
+  texte: "Pour chaque exemple, la droite prédit $ŷ$ ; le vrai résultat est $y$. L'erreur est l'écart $ŷ$ − $y$ : sa longueur est celle du pointillé. On l'appelle aussi résidu."
+  sources: [mlcc-difference, mlcc-distance]
   visuel:
     famille: nuage
     params:
@@ -33,8 +33,8 @@ pages:
 - type: mecanisme
   role: Mécanisme
   titre: "Pourquoi élever\nl'erreur au carré ?"
-  texte: "Droite de l'épisode 04, millions de FCFA (cours du 27 octobre 2026). Ses prédictions sont trop hautes ; trop basse, l'erreur serait négative : le carré la rend positive. Il grossit les grosses erreurs : l'erreur d'Old Town vaut trois fois et demie celle de College Creek, son carré près de treize fois."
-  sources: [mlcc-distance, mlcc-signe, mlcc-carre-grand, d2l-carre, mlcc-aberrant, d2l-anomalies, ames-ventes, ames-surface, ames-quartier, ames-prix, bceao-dollar]
+  texte: "Droite de l'épisode 04, en millions de FCFA (cours BCEAO du 27 octobre 2026). Une prédiction trop basse donne une erreur négative ; le carré la rend positive. Il grossit aussi les grandes erreurs : celle d'Old Town vaut trois fois et demie celle de College Creek, son carré presque treize fois."
+  sources: [mlcc-distance, mlcc-sans-signe, mlcc-signe, mlcc-carre-grand, d2l-carre, mlcc-aberrant, d2l-anomalies, ames-ventes, ames-surface, ames-quartier, ames-prix, bceao-dollar]
   visuel:
     famille: grille
     params:
@@ -55,22 +55,22 @@ pages:
 - type: formule
   role: Formule
   titre: "Un seul nombre :\nla moyenne des carrés."
-  texte: "On additionne les carrés des erreurs, puis on divise par le nombre d'exemples : c'est la fonction de coût $J$, ici l'erreur quadratique moyenne (MSE), la plus courante en régression, pas la seule. Plus $J$ est petit, mieux la droite suit les données."
-  sources: [mlcc-mse, d2l-distance, d2l-zero, d2l-moyenne, d2l-regression, mlcc-choix]
+  texte: "On additionne les carrés des erreurs, puis on divise par leur nombre. C'est la fonction de coût $J$ : plus il est petit, mieux la droite suit les données. Ici, c'est l'erreur quadratique moyenne (MSE), la plus courante pour prédire un nombre, pas la seule. « Quadratique » signifie « au carré »."
+  sources: [mlcc-mse, d2l-distance, d2l-zero, d2l-moyenne, d2l-regression, mlcc-choix, nist-residu, mlcc-signe]
   panneau:
     formule: "J = {1}/{n} Σ [(ŷ_i − y_i)²]"
   lignes:
   - symbole: n
-    sens: le nombre d'exemples
+    sens: "le nombre d'exemples ($n$ = 3 pour les maisons de la page 3)"
   - symbole: Σ
-    sens: "la somme sur les exemples, de $i$ = 1 à $n$"
+    sens: "« somme » : on additionne les exemples numéro 1, 2, 3… jusqu'à $n$"
   - symbole: "[(ŷ_i − y_i)²]"
-    sens: "le carré de l'erreur sur l'exemple $i$"
+    sens: "le carré de l'erreur ; le petit $i$ en bas donne le numéro de l'exemple. Écrite $y$ − $ŷ$, comme souvent en statistique, elle a le même carré"
 
 - type: comparaison
   role: Comparaison
   titre: "Deux droites,\ndeux coûts."
-  texte: "Même $b$ = 4, deux inclinaisons $a$, et $J$ calculé cette fois sur les ventes d'Ames de 2006 à 2010, pas sur les trois maisons. Les points ne sont pas dessinés : seul $J$ tranche. La droite de l'épisode 04 a le coût le plus faible des deux."
+  texte: "Voici deux droites jugées cette fois sur les ventes d'Ames de 2006 à 2010, pas sur trois maisons. Seule leur inclinaison $a$ change ($b$ = 4). Les points ne sont pas dessinés : le plus petit $J$ désigne la droite qui suit le mieux ces ventes."
   sources: [ames-ventes, ames-surface, ames-prix, bceao-dollar]
   visuel:
     famille: courbe
@@ -110,12 +110,12 @@ pages:
       description: "La droite d'inclinaison 40, en bleu ; en gris, celle de l'épisode 04. Coût J : 3 433."
   encadre:
     titre: Une unité étrange
-    texte: "$J$ s'exprime en millions de FCFA au carré : il sert à comparer des droites, pas à lire un prix."
+    texte: "$J$ n'est pas un prix : il sert à comparer des droites. Son unité est le million de FCFA au carré."
 
 - type: mecanisme
   role: Mécanisme
   titre: "Toutes les inclinaisons :\nune courbe en U."
-  texte: "Gardons $b$ = 4 et faisons varier $a$ : pour une droite et la MSE, les coûts $J$ forment un U. Son creux donne le meilleur $a$ quand $b$ = 4, sur ces ventes d'Ames : $a$ ≈ 74, comme dans l'épisode 04. Entraîner, c'est chercher le creux pour $a$ et $b$ ensemble."
+  texte: "Gardons $b$ = 4 et calculons le coût $J$ de nombreuses inclinaisons $a$. Avec une droite et la MSE, ces coûts forment un U. Son point le plus bas, $a$ ≈ 74, est la meilleure inclinaison pour ces ventes d'Ames. Entraîner, c'est chercher ce point pour $a$ et $b$ ensemble."
   sources: [d2l-minimiser, ames-ventes]
   visuel:
     famille: courbe
@@ -136,25 +136,27 @@ pages:
 
 - type: fin
   points:
-  - "L'erreur (résidu) : $ŷ$ − $y$, souvent $y$ − $ŷ$ en statistique ; sans signe, la distance verticale."
-  - "Le carré rend chaque erreur positive et grossit les grosses erreurs."
-  - "La fonction de coût $J$, la moyenne des carrés, a un creux : la droite au coût le plus faible."
+  - "L'erreur, ou résidu, est $ŷ$ − $y$ : l'écart entre ce que la droite prédit et le résultat réel."
+  - "Le carré rend chaque erreur positive et grossit les grandes erreurs."
+  - "La fonction de coût $J$, la moyenne des carrés, a un creux : la droite au plus petit coût."
   verification:
     question: "Pourquoi élever chaque erreur au carré ?"
     page: 3
 
 linkedin:
   texte: |-
-    Quand on élève les erreurs au carré, une seule erreur de 25 pèse autant que 625 erreurs de 1.
+    Une IA qui estime le prix des maisons se trompe. Si l'on met ses erreurs au carré, une erreur de 25 millions pèse autant que 625 erreurs d'un million.
 
     Le calcul tient en deux lignes :
 
-    Avec le carré : 25² = 625, soit 625 erreurs de 1.
-    Sans le carré (valeur absolue) : 25, soit 25 erreurs de 1.
+    Avec le carré (l'erreur multipliée par elle-même) : 25 × 25 = 625, autant que 625 erreurs d'un million.
+    Sans le carré, en gardant seulement la taille de l'erreur : 25, autant que 25 erreurs d'un million.
 
-    Une fonction de coût ne se contente donc pas de mesurer. Elle dit au modèle ce qui est grave.
+    La façon de compter les erreurs s'appelle la fonction de coût. Elle ne fait pas que mesurer : elle dit au modèle ce qui est grave.
 
-    L'erreur quadratique moyenne, la plus courante en régression, lui dit d'éviter d'abord les grands écarts. C'est utile quand un grand écart coûte vraiment cher. C'est gênant quand ce point isolé est une anomalie : il tire le modèle vers lui, ce que l'erreur absolue moyenne fait bien moins.
+    Pour prédire un nombre comme un prix, la plus courante est l'erreur quadratique moyenne : la moyenne des erreurs au carré. Elle pousse le modèle à éviter d'abord les grands écarts, ce qui est utile quand une grosse erreur coûte cher.
+
+    Son défaut : une maison hors norme, une anomalie, tire le modèle vers elle. La moyenne des erreurs prises sans leur signe, l'erreur absolue moyenne, s'en laisse bien moins tirer.
 
     Le choix dépend des données et de ce que coûte réellement une erreur.
 

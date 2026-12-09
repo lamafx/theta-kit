@@ -38,7 +38,7 @@ pages:
   type: Fin
 episode_suivant:
   numero: 7
-  transition: Mais un modèle a souvent des milliers de boutons.
+  transition: Mais un modèle a souvent des milliers de réglages.
 references:
   cours:
   - titre: D2L 2.4 · Calculus

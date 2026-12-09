@@ -134,5 +134,24 @@ extraits:
   lu_sur: https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd44.htm
   lu_le: 2026-11-01
   extrait: The residuals from a fitted model are the differences between the responses observed at each combination values of the explanatory variables and the corresponding prediction of the response computed using the regression function.
-  appuie: "Page 2 : en statistique, le résidu s'écrit souvent observé moins prédit, y − ŷ."
+  appuie: "Page 4 : en statistique, le résidu s'écrit souvent observé moins prédit, y − ŷ."
+# Ajoutés le 2026-11-14 (réécriture pour la compréhension, lus sur le web ce jour).
+- id: mlcc-sans-signe
+  reference: https://developers.google.com/machine-learning/crash-course/linear-regression/loss
+  lu_sur: https://developers.google.com/machine-learning/crash-course/linear-regression/loss
+  lu_le: 2026-11-14
+  extrait: Thus, all methods for calculating loss remove the sign.
+  appuie: "Page 3 : seul l'écart compte, pas son sens ; le carré retire le signe d'une erreur négative."
+- id: mlcc-mae
+  reference: https://developers.google.com/machine-learning/crash-course/linear-regression/loss
+  lu_sur: https://developers.google.com/machine-learning/crash-course/linear-regression/loss
+  lu_le: 2026-11-14
+  extrait: "Mean absolute error (MAE) The average of L1 losses across a set of N examples."
+  appuie: "Post : l'erreur absolue moyenne est la moyenne des erreurs prises sans leur signe."
+- id: d2l-regression-nombre
+  reference: https://d2l.ai/chapter_linear-regression/linear-regression.html
+  lu_sur: https://d2l.ai/chapter_linear-regression/linear-regression.html
+  lu_le: 2026-11-14
+  extrait: Regression problems pop up whenever we want to predict a numerical value.
+  appuie: "Post : la régression, c'est prédire un nombre, comme un prix."
 illisibles: []
