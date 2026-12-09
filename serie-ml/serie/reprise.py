@@ -167,10 +167,16 @@ PASSAGES = {
     Statut.MESURE: {Statut.PUBLIE},  # statistiques saisies (/stats)
     Statut.GENERE: {Statut.RELU},  # retour en arrière : une correction est demandée
 }
+# Post déjà en ligne, envoyé hors tournée (Nº 04, décembre 2026) : l'état doit suivre LinkedIn, même si l'épisode
+# n'était pas encore validé, sinon il reste « en retard » sans fin. Seul ce constat ouvre « généré → publié » :
+# la tournée, elle, ne publie toujours qu'un épisode relu.
+PASSAGES_HORS_TOURNEE = {Statut.PUBLIE: {Statut.GENERE}}
 
 
-def changer_statut(depot: Depot, cle: str, statut: str, le: dt.date | None = None) -> dict:
-    """`cle` : « 8 » ou « 08 » pour un épisode, « bilan-1 » pour un post bilan. `le` : date de publication."""
+def changer_statut(depot: Depot, cle: str, statut: str, le: dt.date | None = None, hors_tournee: bool = False) -> dict:
+    """`cle` : « 8 » ou « 08 » pour un épisode, « bilan-1 » pour un post bilan. `le` : date de publication.
+
+    `hors_tournee` : constat d'un post déjà publié à la main sur LinkedIn ; il accepte aussi un épisode « généré »."""
     nouveau = Statut(statut)
     brut = lire_etat(depot)
     if cle.startswith("bilan-"):
@@ -184,6 +190,8 @@ def changer_statut(depot: Depot, cle: str, statut: str, le: dt.date | None = Non
     entree = rubrique[ici]
     actuel = Statut(entree["statut"])
     permis = PASSAGES.get(nouveau, set())
+    if hors_tournee:
+        permis = permis | PASSAGES_HORS_TOURNEE.get(nouveau, set())
     if cle.startswith("bilan-") and nouveau is Statut.GENERE:
         permis = permis | {Statut.A_FAIRE}  # un bilan n'a pas d'étapes : /bilan le passe à « généré »
     if actuel not in permis:

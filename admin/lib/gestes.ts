@@ -5,7 +5,7 @@
 export type CleGeste =
   | 'valider' | 'corriger' | 'recette' | 'trancher' | 'mesurer'
   | 'etat' | 'apercu'
-  | 'essai' | 'tourner' | 'publier' | 'supprimer' | 'pilote' | 'reporter' | 'statut' | 'importer';
+  | 'essai' | 'tourner' | 'publier' | 'supprimer' | 'pilote' | 'reporter' | 'recaler' | 'statut' | 'importer';
 
 export type DefGeste = {
   libelle: string;
@@ -49,6 +49,10 @@ export const GESTES: Record<CleGeste, DefGeste> = {
   reporter: {
     libelle: 'Reporter ou avancer', workflow: 'admin.yml', sensible: true, phrase: (c) => `REPORTER ${c}`,
     effet: 'La date de l’épisode change (calendrier.yaml, publier/NN/date.txt, site). Les autres épisodes ne bougent pas.',
+  },
+  recaler: {
+    libelle: 'Recaler la série', workflow: 'admin.yml', sensible: true, phrase: (c) => `RECALER ${c}`,
+    effet: 'Après un retard : ce post repart au premier créneau du jour choisi, et tous les suivants glissent d’autant (ordre et rythme gardés). Rien ne part sur LinkedIn.',
   },
 };
 

@@ -149,6 +149,28 @@ def test_statuts_dans_l_ordre(copie, capsys):
     assert ep["statut"] == "mesure" and str(ep["publie_le"]) == "2026-11-03"
 
 
+def test_publie_a_la_main_depuis_genere(copie, capsys):
+    """Un post parti à la main avant validation (Nº 04) se constate ; la tournée, elle, exige toujours « relu »."""
+    racine = ["--racine", str(copie.racine)]
+    for etape in ETAPES:
+        enregistrer_etape(copie, 8, etape)
+    assert lire_etat(copie)["episodes"]["08"]["statut"] == "genere"
+    assert main([*racine, "statut", "8", "publie", "--le", "2026-12-09"]) == 1  # sans constat : refusé
+    assert "genere → publie refusé" in capsys.readouterr().err
+    assert main([*racine, "statut", "8", "publie", "--le", "2026-12-09", "--hors-tournee"]) == 0
+    ep = lire_etat(copie)["episodes"]["08"]
+    assert ep["statut"] == "publie" and str(ep["publie_le"]) == "2026-12-09"
+
+
+def test_a_faire_jamais_publie_a_la_main(copie):
+    import datetime as dt
+
+    from serie.reprise import changer_statut
+
+    with pytest.raises(ValueError, match="a_faire → publie refusé"):
+        changer_statut(copie, "8", "publie", dt.date(2026, 12, 9), hors_tournee=True)
+
+
 def test_bilan_genere_puis_relu(copie):
     from serie.reprise import changer_statut
 

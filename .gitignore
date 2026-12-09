@@ -21,3 +21,6 @@ site/theta-kit/.next/
 site/theta-kit/recette/
 site/theta-kit/next-env.d.ts
 site/theta-kit/tsconfig.tsbuildinfo
+
+# Ancien dépôt imbriqué serie-ml (lamafx/serie-ml), retiré le 2026-12-10 : un seul dépôt, theta-kit.
+serie-ml/.git-ancien/

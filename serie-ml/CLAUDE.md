@@ -71,7 +71,15 @@ Décision de l'utilisateur (2026-10-26). Elles s'ajoutent aux règles de contenu
 - La relecture (sous-agent `relecteur`) vérifie chaque point sur le web et le rédige comme une décision : source (titre + lien), correction prête à appliquer, option recommandée, oui / non / autre. Les mises en conformité aux règles éditoriales sont appliquées aussitôt et listées ; les décisions attendent l'utilisateur.
 - Les couvertures sont générées par le gabarit HTML `gabarits/couverture.html.j2` (tiré de la maquette `design/propositions/couverture-n01.html`, A41) : numéro, titre, accroche, motif de la bibliothèque ; exportées en PNG 1080 × 1350 par Playwright (`serie rendre NN`).
 - Le seul arrêt obligatoire par épisode : l'utilisateur relit la version corrigée, répond aux décisions, puis lance lui-même `serie statut NN relu`.
-- La publication est automatique (décision de l'utilisateur, 2026-10-30 ; AMBIGUITES A49) : `serie linkedin tourner`, lancé toutes les 5 minutes par la tâche Windows « Theta LinkedIn », publie le post dû par l'API officielle, seulement s'il est relu, à jour et noté au moins 8,5 en compréhension. Ne lance jamais `serie linkedin publier --oui` ni `essai --poster` sans accord explicite de l'utilisateur dans la conversation.
+- La publication est automatique (décision de l’utilisateur, 2026-10-30 ; AMBIGUITES A49) : `serie linkedin tourner`, lancé toutes les 5 minutes par GitHub Actions (pilote « github », depuis le 2026-11-08), publie le post dû par l'API officielle, seulement s'il est relu, à jour et noté au moins 8,5 en compréhension. Ne lance jamais `serie linkedin publier --oui` ni `essai --poster` sans accord explicite de l'utilisateur dans la conversation.
+
+## GitHub fait foi pour l'admin et la tournée
+
+- Un seul dépôt : `theta-kit` (lamafx/theta-kit). L'admin, Vercel et la tournée LinkedIn (GitHub Actions) ne lisent que lui. L'ancien dépôt imbriqué `serie-ml/.git` a été retiré le 2026-12-10 (sauvegarde : `serie-ml/.git-ancien/`, ignorée) ; ne le recrée jamais.
+- Un travail resté sur le PC n'existe pas pour l'admin : validation refusée (« une entrée a changé »), rien ne part. C'est ce qui a bloqué le Nº 04 puis les Nº 05 à 09 (novembre 2026).
+- À la fin de toute production ou correction d'épisode : suite verte, puis propose à l'utilisateur le commit et le push vers theta-kit, dans le même tour. Le hook de démarrage signale tout travail pas encore envoyé.
+- Post parti à la main, même encore « à relire » : statut « Publié à la main » (admin) ou `serie statut NN publie --le AAAA-MM-JJ --hors-tournee`.
+- Plusieurs posts en retard : `serie recaler NN AAAA-MM-JJ` (ou « Recaler la série » dans la salle de publication) ; la série repart à ce post et toute la suite glisse. `serie reporter` ne déplace qu'un post entre ses voisins.
 
 ## Échecs et reprise
 

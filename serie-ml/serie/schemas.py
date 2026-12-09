@@ -649,13 +649,17 @@ class Calendrier(Strict):
     # Reports décidés par l'auteur (`serie reporter`, admin) : « 05 » ou « bilan-1 » → date et heure
     # d'Abidjan qui remplacent la date calculée. Les autres posts ne bougent pas.
     reports: dict[str, dt.datetime] = Field(default_factory=dict)
+    # Reprises après un retard (`serie recaler`, admin) : « 05 » → date ; à partir de ce post, la série repart au
+    # premier créneau de cette date et tous les posts suivants glissent d'autant. Une reprise ne fait jamais avancer
+    # un post : elle ne peut que le retarder.
+    reprises: dict[str, dt.date] = Field(default_factory=dict)
 
-    @field_validator("reports")
+    @field_validator("reports", "reprises")
     @classmethod
-    def _cles_reports(cls, v: dict[str, dt.datetime]) -> dict[str, dt.datetime]:
+    def _cles_reports(cls, v: dict, info) -> dict:
         for cle in v:
             if not re.fullmatch(r"\d{2}|bilan-\d+", cle):
-                raise ValueError(f"reports : clé « {cle} » ; « 05 » ou « bilan-1 » attendu")
+                raise ValueError(f"{info.field_name} : clé « {cle} » ; « 05 » ou « bilan-1 » attendu")
         return v
 
     @field_validator("creneaux")

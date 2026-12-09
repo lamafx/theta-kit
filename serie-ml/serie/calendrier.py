@@ -4,6 +4,9 @@ Chaque saison publie ses épisodes dans l'ordre, puis son bilan, sur les crénea
 (3 posts) et paires (2 posts), en commençant par une semaine impaire (A32). La saison 1 commence au premier
 créneau à partir de `date_lancement` ; chaque saison suivante, après `pause_entre_saisons_semaines` semaines
 sans post. Heures d'Abidjan (GMT), sans changement d'heure.
+
+Après un retard, une reprise (`reprises`, posée par `serie recaler`) fait repartir la série, à partir d'un post,
+au premier créneau d'une date donnée : ce post et tous les suivants glissent, l'ordre et le rythme sont gardés.
 """
 
 from __future__ import annotations
@@ -17,6 +20,11 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
         "novembre", "décembre"]
 
 Post = tuple[str, int]  # ("episode", 8) ou ("bilan", 1)
+
+
+def post_de(cle: str) -> Post:
+    """« 05 » → ("episode", 5) ; « bilan-1 » → ("bilan", 1)."""
+    return ("bilan", int(cle.removeprefix("bilan-"))) if cle.startswith("bilan-") else ("episode", int(cle))
 
 
 def posts(calendrier: Calendrier) -> list[list[Post]]:
@@ -45,20 +53,24 @@ def dates_prevues(calendrier: Calendrier) -> dict[Post, dt.datetime]:
         return {}
     dates: dict[Post, dt.datetime] = {}
     lancement = calendrier.date_lancement
+    reprises = {post_de(cle): le for cle, le in calendrier.reprises.items()}
+    depart = lancement  # aucun créneau avant cette date ; une reprise la repousse
     lundi = lancement - dt.timedelta(days=lancement.weekday())
     for saison in posts(calendrier):
         a_placer = list(saison)
         semaine = 0
         while a_placer:
             for creneau in _creneaux(calendrier, lundi, impaire=semaine % 2 == 0):
-                if a_placer and creneau.date() >= lancement:
+                if a_placer and reprises.get(a_placer[0], depart) > depart:
+                    depart = reprises[a_placer[0]]
+                if a_placer and creneau.date() >= depart:
                     dates[a_placer.pop(0)] = creneau
             lundi += dt.timedelta(weeks=1)
             semaine += 1
         lundi += dt.timedelta(weeks=calendrier.pause_entre_saisons_semaines)
     # Reports décidés par l'auteur (`serie reporter`) : ils remplacent la date calculée de ce seul post.
     for cle, quand in calendrier.reports.items():
-        post: Post = ("bilan", int(cle.removeprefix("bilan-"))) if cle.startswith("bilan-") else ("episode", int(cle))
+        post = post_de(cle)
         if post in dates:
             dates[post] = quand.replace(tzinfo=None, second=0, microsecond=0)
     return dates

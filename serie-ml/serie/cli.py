@@ -63,9 +63,14 @@ def main(argv: list[str] | None = None) -> int:
     statut.add_argument("cle", help="numéro d'épisode, ou bilan-N")
     statut.add_argument("statut", choices=["genere", "relu", "publie", "mesure"])
     statut.add_argument("--le", help="date de publication, AAAA-MM-JJ (obligatoire pour publie)")
+    statut.add_argument("--hors-tournee", action="store_true",
+                        help="publie : le post est déjà en ligne, envoyé à la main ; accepté aussi depuis « généré »")
     reporter = sous.add_parser("reporter", help="déplacer la date d'un seul post (épisode ou bilan-N), entre le précédent et le suivant")
     reporter.add_argument("cle", help="numéro d'épisode, ou bilan-N")
     reporter.add_argument("quand", help="nouvelle date, heure d'Abidjan : « AAAA-MM-JJ HH:MM »")
+    recaler = sous.add_parser("recaler", help="après un retard : la série repart à ce post, au premier créneau de ce jour ; la suite glisse")
+    recaler.add_argument("cle", help="premier post non publié à recaler : numéro d'épisode, ou bilan-N")
+    recaler.add_argument("le", help="jour de reprise, AAAA-MM-JJ (heure d'Abidjan)")
     bilan = sous.add_parser("bilan", help="rendre le post bilan d'une saison : sortie/bilan-N/")
     bilan.add_argument("saison", type=int)
     bilan.add_argument("--contenu", help="fichier de contenu (par défaut contenu/bilan-N.yaml)")
@@ -159,7 +164,7 @@ def main(argv: list[str] | None = None) -> int:
 
         try:
             le = dt.date.fromisoformat(args.le) if args.le else None
-            entree = changer_statut(depot, args.cle, args.statut, le)
+            entree = changer_statut(depot, args.cle, args.statut, le, hors_tournee=args.hors_tournee)
         except ValueError as exc:
             print(f"Erreur bloquante : {exc}", file=sys.stderr)
             return 1
@@ -177,6 +182,21 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Erreur bloquante : {exc}", file=sys.stderr)
             return 1
         print(f"{args.cle} : {date_en_clair(avant, 'Africa/Abidjan')} → {date_en_clair(apres, 'Africa/Abidjan')}")
+        return 0
+    if args.commande == "recaler":
+        import datetime as dt
+
+        from serie.calendrier import date_en_clair
+        from serie.report import recaler as recaler_serie
+
+        try:
+            bouges = recaler_serie(depot, args.cle, dt.date.fromisoformat(args.le), dt.datetime.now(dt.timezone.utc))
+        except ValueError as exc:
+            print(f"Erreur bloquante : {exc}", file=sys.stderr)
+            return 1
+        for k, (avant, apres) in bouges.items():
+            print(f"{k} : {date_en_clair(avant, 'Africa/Abidjan')} → {date_en_clair(apres, 'Africa/Abidjan')}")
+        print(f"{len(bouges)} post(s) recalé(s).")
         return 0
     if args.commande == "bilan":
         from serie.rendu import ErreurRendu, rendre_bilan

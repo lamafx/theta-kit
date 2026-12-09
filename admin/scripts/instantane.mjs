@@ -79,6 +79,11 @@ function datesPrevues(cal) {
   const lancement = new Date(`${String(cal.date_lancement).slice(0, 10)}T00:00:00Z`);
   const jourSemaine = (lancement.getUTCDay() + 6) % 7;
   let lundi = new Date(lancement.getTime() - jourSemaine * 86400000);
+  // Reprises après un retard (`serie recaler`) : à partir de ce post, aucun créneau avant cette date.
+  const reprises = Object.fromEntries(
+    Object.entries(cal.reprises ?? {}).map(([cle, le]) => [/^\d+$/.test(cle) ? nn(cle) : cle, new Date(`${String(le).slice(0, 10)}T00:00:00Z`)]),
+  );
+  let depart = lancement;
   const saisons = Object.keys(cal.saisons).map(Number).sort((a, b) => a - b);
   for (const s of saisons) {
     const def = cal.saisons[s];
@@ -97,7 +102,8 @@ function datesPrevues(cal) {
         .sort((a, b) => a - b);
       for (const c of creneaux) {
         const jourC = new Date(Date.UTC(c.getUTCFullYear(), c.getUTCMonth(), c.getUTCDate()));
-        if (aPlacer.length && jourC >= lancement) dates[aPlacer.shift()] = c.toISOString();
+        if (aPlacer.length && reprises[aPlacer[0]] > depart) depart = reprises[aPlacer[0]];
+        if (aPlacer.length && jourC >= depart) dates[aPlacer.shift()] = c.toISOString();
       }
       lundi = new Date(lundi.getTime() + 7 * 86400000);
       semaine++;
@@ -458,6 +464,7 @@ const donnees = {
     fuseau: cal?.fuseau ?? 'Africa/Abidjan',
     avance_min: cal?.avance_minimum_episodes_relus ?? 4,
     reports: cal?.reports ?? {},
+    reprises: cal?.reprises ?? {},
   },
   episodes,
   bilans,

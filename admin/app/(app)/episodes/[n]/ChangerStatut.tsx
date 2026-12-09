@@ -6,15 +6,18 @@ import { BoutonGeste } from '@/components/Geste';
 /**
  * Changer le statut d'un épisode ou d'un bilan (geste « statut », admin/outils/geste.py).
  * Seuls les passages de la CLI sont proposés (serie/reprise.py, PASSAGES) : généré → relu, relu → généré,
- * relu → publié (post envoyé à la main, lien exigé), publié → mesuré.
+ * relu ou généré → publié (post déjà envoyé à la main, lien exigé), publié → mesuré.
  */
 const NOMS: Record<string, string> = { a_faire: 'à faire', genere: 'à relire', relu: 'relu', publie: 'publié', mesure: 'mesuré' };
 
+const A_LA_MAIN = { vers: 'publie', libelle: 'Publié à la main', effet: 'Pour un post déjà envoyé hors tournée : la date et le lien LinkedIn sont exigés, le labo s’ouvre au prochain déploiement. Rien ne part sur LinkedIn.' };
+
 const PASSAGES: Record<string, { vers: string; libelle: string; effet: string }[]> = {
-  genere: [{ vers: 'relu', libelle: 'Relu', effet: 'La tournée pourra le publier à sa date (étapes à jour et note de compréhension d’au moins 8,5 exigées).' }],
+  // « Publié à la main » aussi depuis « à relire » : un post parti à la main doit pouvoir être constaté (Nº 04).
+  genere: [{ vers: 'relu', libelle: 'Relu', effet: 'La tournée pourra le publier à sa date (étapes à jour et note de compréhension d’au moins 8,5 exigées).' }, A_LA_MAIN],
   relu: [
     { vers: 'genere', libelle: 'À relire', effet: 'La publication est retenue : la tournée ne le publiera pas tant qu’il n’est pas de nouveau relu.' },
-    { vers: 'publie', libelle: 'Publié à la main', effet: 'Pour un post envoyé hors tournée : la date et le lien LinkedIn sont exigés, le labo s’ouvre au prochain déploiement. Rien ne part sur LinkedIn.' },
+    A_LA_MAIN,
   ],
   publie: [{ vers: 'mesure', libelle: 'Mesuré', effet: 'Les chiffres LinkedIn sont saisis : le post sort du suivi.' }],
 };

@@ -62,7 +62,8 @@ export default async function Accueil() {
             );
           })}
           <p className="petit" style={{ margin: 0 }}>
-            Dans les 2 heures : <Link href="/publication">Tourner maintenant</Link>. Au-delà : « Publier ce post maintenant », ou statut « publié à la main » s’il est parti hors tournée.
+            Dans les 2 heures : <Link href="/publication">Tourner maintenant</Link>. Au-delà : « Publier ce post maintenant », ou, s’il est déjà parti à la main, statut « Publié à la main » sur sa fiche (même « à relire »).
+            {s.enRetard.length > 1 ? <> Plusieurs posts en retard : <Link href="/publication">Recaler la série</Link> pour remettre la suite dans le futur.</> : null}
           </p>
         </div>
       ) : null}

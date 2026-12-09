@@ -74,7 +74,7 @@ export type Donnees = {
   genere_le: string;
   commit: string | null;
   commit_date: string | null;
-  calendrier: { lancement: string | null; fuseau: string; avance_min: number; reports: Record<string, string> };
+  calendrier: { lancement: string | null; fuseau: string; avance_min: number; reports: Record<string, string>; reprises?: Record<string, string> };
   episodes: Episode[];
   bilans: Bilan[];
   labos: Labo[];

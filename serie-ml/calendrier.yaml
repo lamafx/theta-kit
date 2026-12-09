@@ -35,3 +35,6 @@ saisons:
     - 62
     bilan: true
 pause_entre_saisons_semaines: 2
+# Reprises après un retard (serie recaler, admin) : à partir de ce post, la série repart au premier créneau de cette date.
+reprises:
+  '05': '2026-12-15'

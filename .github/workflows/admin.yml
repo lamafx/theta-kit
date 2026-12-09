@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       geste:
-        description: "valider, corriger, recette, trancher, mesurer, pilote, reporter, statut, importer"
+        description: "valider, corriger, recette, trancher, mesurer, pilote, reporter, recaler, statut, importer"
         type: choice
-        options: [valider, corriger, recette, trancher, mesurer, pilote, reporter, statut, importer]
+        options: [valider, corriger, recette, trancher, mesurer, pilote, reporter, recaler, statut, importer]
       cible:
         description: "épisode (05), bilan-1, labo (cout) ou décision (05-D1)"
         type: string
@@ -62,16 +62,16 @@ jobs:
         continue-on-error: true
         run: python admin/outils/geste.py --geste "$GESTE" --cible "$CIBLE" --valeur "$VALEUR" --tournee "$RUN_URL"
 
-      # Un report change la date d'un épisode : le site la relit dans contenu/episodes.json (npm run sync).
+      # Un report ou un recalage change la date d'épisodes : le site la relit dans contenu/episodes.json (npm run sync).
       - uses: actions/setup-node@v4
-        if: inputs.geste == 'reporter' && steps.geste.outcome == 'success'
+        if: (inputs.geste == 'reporter' || inputs.geste == 'recaler') && steps.geste.outcome == 'success'
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: site/theta-kit/package-lock.json
 
       - name: Resynchroniser le site
-        if: inputs.geste == 'reporter' && steps.geste.outcome == 'success'
+        if: (inputs.geste == 'reporter' || inputs.geste == 'recaler') && steps.geste.outcome == 'success'
         working-directory: site/theta-kit
         env:
           PYTHON: python

@@ -82,7 +82,10 @@ def valider(cible: str, _valeur: str) -> str:
         raise Refus(f"Nº {n} est « {statut} » : seul un épisode généré (relu par le relecteur) se valide")
     reste = serie("reprendre", str(int(n)))
     if "toutes les étapes sont faites et à jour" not in reste:
-        raise Refus(f"Nº {n} : étapes à refaire avant validation : {reste}")
+        raise Refus(f"Nº {n} : étapes à refaire avant validation : {reste}. « Une entrée a changé » : la fiche, le "
+                    "contenu ou les sources ont bougé depuis l'étape. Si le travail a été refait sur le PC, il n'est "
+                    "pas encore sur GitHub : commit puis push depuis le PC. Sinon : /episode, puis push. "
+                    "Post déjà en ligne : statut « Publié à la main ».")
     return serie("statut", n, "relu")
 
 
@@ -241,7 +244,7 @@ URN_LINKEDIN = re.compile(r"(ugcPost|activity|share)[:-](\d{15,22})")
 
 
 def changer_statut(cible: str, valeur: str) -> str:
-    """Passages permis par la CLI (serie/reprise.py, PASSAGES) : généré ↔ relu, relu → publié, publié → mesuré.
+    """Passages permis par la CLI (serie/reprise.py, PASSAGES) : généré ↔ relu, relu ou généré → publié, publié → mesuré.
 
     « relu » passe par valider (étapes à jour, note de compréhension). « publié » sert au post envoyé à la main,
     hors tournée : le lien LinkedIn est exigé, et la trace publier/linkedin/NN.yaml est écrite s'il n'y en a pas.
@@ -264,8 +267,8 @@ def changer_statut(cible: str, valeur: str) -> str:
         return serie("statut", cle, "mesure")
     if nouveau != "publie":
         raise Refus(f"statut « {nouveau} » : relu, genere, publie ou mesure attendu")
-    if actuel != "relu":
-        raise Refus(f"{cle} est « {actuel} » : seul un épisode relu passe à « publié »")
+    if actuel not in ("relu", "genere"):
+        raise Refus(f"{cle} est « {actuel} » : seul un épisode relu ou à relire passe à « publié à la main »")
     le = str(v.get("le", ""))
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", le):
         raise Refus("date de publication : AAAA-MM-JJ attendu")
@@ -275,7 +278,7 @@ def changer_statut(cible: str, valeur: str) -> str:
     if not re.fullmatch(r"https://(www\.)?linkedin\.com/\S+", lien):
         raise Refus("lien du post LinkedIn obligatoire (https://www.linkedin.com/…) : il prouve que le post est en ligne")
     trace = SERIE / "publier" / "linkedin" / f"{cle}.yaml"
-    sortie = serie("statut", cle, "publie", "--le", le)
+    sortie = serie("statut", cle, "publie", "--le", le, "--hors-tournee")
     if not trace.is_file():
         m = URN_LINKEDIN.search(lien)
         ecrire_yaml(trace, {k: x for k, x in {
@@ -307,8 +310,16 @@ def reporter(cible: str, valeur: str) -> str:
     return serie("reporter", cle, valeur)
 
 
+def recaler(cible: str, valeur: str) -> str:
+    """Après un retard : la série repart à ce post, au premier créneau du jour donné, et toute la suite glisse."""
+    cle = cible if cible.startswith("bilan-") else cle_episode(cible)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", valeur.strip()):
+        raise Refus(f"jour « {valeur} » : AAAA-MM-JJ attendu")
+    return serie("recaler", cle, valeur.strip())
+
+
 GESTES = {"valider": valider, "corriger": corriger, "recette": recette, "trancher": trancher, "mesurer": mesurer,
-          "pilote": pilote, "reporter": reporter, "statut": changer_statut, "importer": importer}
+          "pilote": pilote, "reporter": reporter, "recaler": recaler, "statut": changer_statut, "importer": importer}
 
 
 def journaliser(geste: str, cible: str, valeur: str, resultat: str, tournee: str) -> None:

@@ -1,4 +1,5 @@
 """serie reporter : déplacer la date d'un seul post (épisode ou bilan), décidé par l'auteur (admin, A10).
+serie recaler : après un retard, faire repartir la série à partir d'un post ; lui et tous les suivants glissent.
 
 Le post garde sa place dans l'ordre de la série : la nouvelle date doit tomber entre celle du post précédent et
 celle du suivant, jamais avant une notion qu'il suppose connue. Les autres dates ne bougent pas. Le report est
@@ -19,6 +20,8 @@ from serie.reprise import ecrire_atomique, enregistrer_etape, etapes_a_refaire, 
 
 DELAI_MIN = dt.timedelta(minutes=10)
 COMMENTAIRE = "# Reports décidés par l'auteur (serie reporter, admin) : ils remplacent la date calculée."
+COMMENTAIRE_REPRISES = ("# Reprises après un retard (serie recaler, admin) : à partir de ce post, la série repart au "
+                        "premier créneau de cette date.")
 
 
 def _post(cle: str) -> tuple[Post, str]:
@@ -27,14 +30,14 @@ def _post(cle: str) -> tuple[Post, str]:
     return ("episode", int(cle)), cle_episode(cle)
 
 
-def _ecrire_reports(chemin, reports: dict[str, str]) -> None:
-    """Réécrit le seul bloc `reports` de calendrier.yaml, sans toucher aux commentaires du reste du fichier."""
+def _ecrire_reports(chemin, reports: dict[str, str], bloc: str = "reports", commentaire: str = COMMENTAIRE) -> None:
+    """Réécrit le seul bloc `reports` (ou `reprises`) de calendrier.yaml, sans toucher au reste du fichier."""
     lignes = chemin.read_text(encoding="utf-8").splitlines()
     sortie: list[str] = []
     i = 0
     while i < len(lignes):
-        if lignes[i].startswith("reports:"):
-            if sortie and sortie[-1] == COMMENTAIRE:
+        if lignes[i].startswith(f"{bloc}:"):
+            if sortie and sortie[-1] == commentaire:
                 sortie.pop()
             i += 1
             while i < len(lignes) and lignes[i].startswith((" ", "\t")):
@@ -45,7 +48,7 @@ def _ecrire_reports(chemin, reports: dict[str, str]) -> None:
     while sortie and not sortie[-1].strip():
         sortie.pop()
     if reports:
-        sortie += [COMMENTAIRE, "reports:"] + [f"  '{k}': '{reports[k]}'" for k in sorted(reports)]
+        sortie += [commentaire, f"{bloc}:"] + [f"  '{k}': '{reports[k]}'" for k in sorted(reports)]
     ecrire_atomique(chemin, "\n".join(sortie) + "\n")
 
 
@@ -100,3 +103,58 @@ def lire_quand(texte: str) -> dt.datetime:
     if not m:
         raise ValueError(f"date « {texte} » : AAAA-MM-JJ HH:MM attendu")
     return dt.datetime.fromisoformat(f"{m[1]}T{int(m[2]):02d}:{m[3]}")
+
+
+def recaler(depot: Depot, cle: str, le: dt.date, maintenant: dt.datetime) -> dict[str, tuple[dt.datetime, dt.datetime]]:
+    """Fait repartir la série à `cle`, au premier créneau à partir du jour `le` ; tous les posts suivants glissent.
+
+    Pour un retard qui s'accumule (Nº 05 à 09, décembre 2026) : `reporter` ne déplace qu'un post entre ses voisins,
+    ce qui ne peut pas sortir une file de posts manqués. Renvoie {clé : (ancienne date, nouvelle date)} des posts
+    non publiés qui bougent ; leur publier/NN/date.txt est réécrit, et l'étape « publication » réenregistrée si elle
+    était à jour (seule la date a changé)."""
+    calendrier = charger_calendrier(depot)
+    zone = ZoneInfo(calendrier.fuseau)
+    post, cle = _post(cle)
+    avant = dates_prevues(calendrier)
+    if post not in avant:
+        raise ValueError(f"{cle} : pas de date prévue dans le calendrier")
+    brut = lire_etat(depot)
+
+    def entree(p):
+        return brut["bilans"][p[1]] if p[0] == "bilan" else brut["episodes"][cle_episode(p[1])]
+
+    if entree(post)["statut"] in ("publie", "mesure"):
+        raise ValueError(f"{cle} : déjà publié, la série reprend après lui")
+    if le < maintenant.astimezone(zone).date():
+        raise ValueError(f"{cle} : la reprise doit être aujourd'hui ou plus tard")
+    ordre = [p for saison in posts(calendrier) for p in saison]
+    suivants = ordre[ordre.index(post):]
+    genants = sorted(k for k in calendrier.reports if _post(k)[0] in suivants)
+    if genants:
+        raise ValueError(f"reports à retirer d'abord (ils fixeraient une date hors de la reprise) : {', '.join(genants)}")
+
+    reprises = {k: v.isoformat() for k, v in calendrier.reprises.items()}
+    reprises[cle] = le.isoformat()
+    nouveau = calendrier.model_copy(update={"reprises": {k: dt.date.fromisoformat(v) for k, v in reprises.items()}})
+    apres = dates_prevues(nouveau)
+    if apres[post].replace(tzinfo=zone) < maintenant + DELAI_MIN:
+        raise ValueError(f"{cle} : le premier créneau trouvé ({date_en_clair(apres[post], calendrier.fuseau)}) est déjà passé ; "
+                         "choisissez le jour suivant")
+
+    # Étapes « publication » à jour avant le changement : seule la date bouge, elles le restent.
+    a_jour = {p for p in suivants if p[0] == "episode" and "publication" in entree(p).get("etapes", {})
+              and (depot.racine / "publier" / cle_episode(p[1]) / "date.txt").is_file()
+              and not any(e == "publication" for e, _ in etapes_a_refaire(depot, p[1]))}
+    _ecrire_reports(depot.calendrier, reprises, "reprises", COMMENTAIRE_REPRISES)
+    bouges = {}
+    for p in suivants:
+        if entree(p)["statut"] in ("publie", "mesure") or avant.get(p) == apres.get(p):
+            continue
+        k = f"bilan-{p[1]}" if p[0] == "bilan" else cle_episode(p[1])
+        bouges[k] = (avant[p], apres[p])
+        fichier_date = depot.racine / "publier" / k / "date.txt"
+        if fichier_date.is_file():
+            ecrire_atomique(fichier_date, date_en_clair(apres[p], calendrier.fuseau) + "\n")
+            if p in a_jour:
+                enregistrer_etape(depot, p[1], "publication")
+    return bouges

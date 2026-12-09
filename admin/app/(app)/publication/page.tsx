@@ -9,6 +9,7 @@ import { githubActif, issuesOuvertes, tournees } from '@/lib/github';
 import { COOKIE_SALLE, verifier } from '@/lib/session';
 import { synthese } from '@/lib/synthese';
 import EntreeSalle from './EntreeSalle';
+import Recaler from './Recaler';
 import Reporter from './Reporter';
 
 export const metadata = { title: 'Salle de publication' };
@@ -46,6 +47,8 @@ export default async function Salle() {
   ]);
   const aVenir = d.episodes.filter((e) => !estPublie(e) && e.date_prevue).sort((a, b) => a.date_prevue!.localeCompare(b.date_prevue!)).slice(0, 4);
   const publies = d.episodes.filter(estPublie).slice(-6).reverse();
+  // Posts dont l'heure est passée : au-delà d'un, seul un recalage remet la série dans le futur.
+  const enRetard = d.episodes.filter((e) => !estPublie(e) && e.date_prevue && new Date(e.date_prevue) < new Date()).sort((a, b) => a.date_prevue!.localeCompare(b.date_prevue!));
   const autrePilote = d.publication.pilote === 'github' ? 'windows' : 'github';
   const fusion = [...runs, ...runsAdmin].sort((a, b) => b.cree_le.localeCompare(a.cree_le)).slice(0, 14);
 
@@ -57,6 +60,11 @@ export default async function Salle() {
       </p>
 
       <div className="grille">
+        {enRetard.length ? (
+          <Carte className="c12 alerte" titre="Série en retard">
+            <Recaler n={enRetard[0].n} titre={enRetard[0].titre} prevue={enRetard[0].date_prevue!} enRetard={enRetard.length} />
+          </Carte>
+        ) : null}
         <Carte className="c12" titre="Posts à venir" droite={<span className="mono">pilote : {d.publication.pilote}</span>}>
           <ul className="lignes">
             {aVenir.map((e, i) => {
